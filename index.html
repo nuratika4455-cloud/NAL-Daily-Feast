@@ -1,0 +1,3785 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="description" content="NAL Daily Feast - Masakan Rumahan, Rasa Juara - Tiap Hari Beda, Tiap Hari Enak. Pesan 2 menu harian siap santap setiap hari, lokasi ambil Cipomdoh." />
+  <title>NAL Daily Feast — Masakan Rumahan, Rasa Juara</title>
+  <style>
+    :root {
+      --bg: #f8f7f4;
+      --surface: #ffffff;
+      --surface-soft: #fcfbf8;
+      --ink: #141414;
+      --ink-secondary: #525252;
+      --ink-muted: #78756e;
+      --border: #e8e3d9;
+      --border-strong: #d5ccb8;
+      --gold: #b88a2e;
+      --gold-light: #d4af37;
+      --gold-soft: #fbf5e6;
+      --gold-border: #ead9ad;
+      --green: #15803d;
+      --green-bg: #ecfdf3;
+      --green-border: #bbf7d0;
+      --preorder-bg: #dcfce7;
+      --preorder-text: #166534;
+      --preorder-border: #86efac;
+      --wa: #25d366;
+      --wa-dark: #16a34a;
+      --amber: #b45309;
+      --amber-bg: #fffbeb;
+      --amber-border: #fde68a;
+      --red: #b91c1c;
+      --red-bg: #fef2f2;
+      --red-border: #fecaca;
+      --shadow-xs: 0 1px 2px rgba(20, 20, 20, 0.04);
+      --shadow-sm: 0 4px 12px rgba(20, 20, 20, 0.06);
+      --shadow-md: 0 10px 28px rgba(20, 20, 20, 0.10);
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --nav-height: 68px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, textarea, select {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+    }
+
+    button:disabled {
+      cursor: not-allowed;
+      opacity: 0.65;
+    }
+
+    .app-shell {
+      max-width: 560px;
+      margin: 0 auto;
+      min-height: 100vh;
+      background: var(--bg);
+      padding-bottom: calc(var(--nav-height) + 28px);
+      position: relative;
+    }
+
+    /* Sticky Top Countdown Banner */
+    .countdown-bar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      padding: 10px 16px;
+      text-align: center;
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background 0.25s ease, color 0.25s ease;
+      font-variant-numeric: tabular-nums;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+    }
+
+    .countdown-bar.open {
+      background: var(--ink);
+      color: #fdf8eb;
+      border-bottom: 2px solid var(--gold);
+    }
+
+    .countdown-bar.closed {
+      background: #991b1b;
+      color: #ffffff;
+      border-bottom: 2px solid #fca5a5;
+    }
+
+    .countdown-bar.holiday {
+      background: #7f1d1d;
+      color: #ffffff;
+      border-bottom: 2px solid #f87171;
+    }
+
+    .countdown-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(212, 175, 55, 0.2);
+      color: #f6dc8d;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .countdown-bar.closed .countdown-pill,
+    .countdown-bar.holiday .countdown-pill {
+      background: rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+    }
+
+    /* Header */
+    .brand-header {
+      background: var(--surface);
+      padding: 18px 18px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-mark {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .brand-logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, #1a1a1a 0%, #2f2818 100%);
+      border: 1.5px solid var(--gold);
+      color: #f3d783;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 700;
+      font-size: 17px;
+      letter-spacing: 0.04em;
+      flex-shrink: 0;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .brand-title {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+      line-height: 1.15;
+    }
+
+    .brand-tagline {
+      margin: 3px 0 0;
+      font-size: 12px;
+      color: var(--ink-muted);
+      line-height: 1.35;
+    }
+
+    .day-chip {
+      flex-shrink: 0;
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-border);
+      color: #7c5812;
+      padding: 6px 10px;
+      border-radius: 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-align: right;
+      line-height: 1.25;
+    }
+
+    .day-chip small {
+      display: block;
+      font-weight: 500;
+      font-size: 10.5px;
+      color: var(--ink-muted);
+    }
+
+    .info-strip {
+      margin-top: 12px;
+      padding-top: 11px;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      font-size: 11.5px;
+      color: var(--ink-secondary);
+    }
+
+    .info-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    /* Main Pages */
+    .page-view {
+      display: none;
+      padding: 16px;
+      animation: fadeSlide 0.2s ease;
+    }
+
+    .page-view.active {
+      display: block;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Section Header */
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin: 4px 0 12px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+    }
+
+    .section-sub {
+      font-size: 12px;
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+
+    /* Holiday Banner */
+    .holiday-banner {
+      background: linear-gradient(135deg, #991b1b 0%, #7f1d1d 100%);
+      color: #ffffff;
+      border-radius: var(--radius-md);
+      padding: 24px 18px;
+      text-align: center;
+      margin-bottom: 16px;
+      border: 1.5px solid #f87171;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .holiday-banner .holiday-icon {
+      font-size: 34px;
+      margin-bottom: 8px;
+    }
+
+    .holiday-banner h2 {
+      margin: 0 0 6px;
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+
+    .holiday-banner p {
+      margin: 0;
+      font-size: 13px;
+      color: #fee2e2;
+      line-height: 1.5;
+    }
+
+    /* Today's 2 Side-by-Side Big Cards */
+    .today-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .menu-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .menu-card:hover {
+      box-shadow: var(--shadow-md);
+    }
+
+    .menu-card.sold-out .menu-img-wrap img {
+      filter: grayscale(75%) brightness(0.8);
+    }
+
+    .menu-img-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: #ece7dc;
+      overflow: hidden;
+    }
+
+    .menu-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+
+    .menu-card:hover .menu-img-wrap img {
+      transform: scale(1.03);
+    }
+
+    .badge-overlay {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    }
+
+    .badge-ready {
+      background: #15803d;
+      color: #ffffff;
+    }
+
+    .badge-soldout {
+      background: #991b1b;
+      color: #ffffff;
+    }
+
+    .badge-closed {
+      background: #7f1d1d;
+      color: #ffffff;
+    }
+
+    .badge-slot {
+      position: absolute;
+      bottom: 8px;
+      left: 8px;
+      background: rgba(20, 20, 20, 0.8);
+      color: #f5d982;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+
+    .menu-body {
+      padding: 11px 11px 12px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .menu-name {
+      margin: 0 0 4px;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+
+    .menu-desc {
+      margin: 0 0 10px;
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      line-height: 1.4;
+      flex: 1;
+    }
+
+    .menu-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      margin-bottom: 10px;
+      padding-top: 8px;
+      border-top: 1px solid #f2eee6;
+    }
+
+    .menu-price {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stock-pill {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      color: #7c5812;
+      border: 1px solid var(--gold-border);
+      white-space: nowrap;
+    }
+
+    .stock-pill.low {
+      background: var(--amber-bg);
+      color: var(--amber);
+      border-color: var(--amber-border);
+    }
+
+    .stock-pill.empty {
+      background: var(--red-bg);
+      color: var(--red);
+      border-color: var(--red-border);
+    }
+
+    .closed-note {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--red);
+      background: var(--red-bg);
+      border: 1px solid var(--red-border);
+      border-radius: 8px;
+      padding: 4px 6px;
+      text-align: center;
+      margin-bottom: 7px;
+      line-height: 1.25;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 11px;
+      font-size: 12.5px;
+      font-weight: 700;
+      transition: all 0.16s ease;
+      text-align: center;
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: var(--ink);
+      color: #fdf6e2;
+      border: 1px solid var(--ink);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: #2b2416;
+      border-color: var(--gold);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #c69632 0%, #a97c21 100%);
+      color: #ffffff;
+    }
+
+    .btn-gold:hover:not(:disabled) {
+      filter: brightness(1.05);
+    }
+
+    .btn-wa {
+      background: var(--wa);
+      color: #ffffff;
+      font-size: 14px;
+      padding: 12px 16px;
+      box-shadow: 0 4px 12px rgba(37, 211, 102, 0.28);
+    }
+
+    .btn-wa:hover:not(:disabled) {
+      background: var(--wa-dark);
+    }
+
+    .btn-preorder {
+      background: var(--preorder-bg);
+      color: var(--preorder-text);
+      border: 1.5px solid var(--preorder-border);
+    }
+
+    .btn-preorder:hover:not(:disabled) {
+      background: #bbf7d0;
+    }
+
+    .btn-soldout {
+      background: #e5e5e5;
+      color: #737373;
+      border: 1px solid #d4d4d4;
+    }
+
+    .btn-outline {
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--border-strong);
+    }
+
+    .btn-outline:hover:not(:disabled) {
+      background: var(--surface-soft);
+      border-color: var(--gold);
+    }
+
+    .btn-danger {
+      background: var(--red-bg);
+      color: var(--red);
+      border: 1px solid var(--red-border);
+    }
+
+    .btn-danger:hover:not(:disabled) {
+      background: #fee2e2;
+    }
+
+    .btn-danger-solid {
+      background: var(--red);
+      color: #ffffff;
+    }
+
+    .btn-sm {
+      padding: 7px 11px;
+      font-size: 12px;
+      border-radius: 9px;
+      width: auto;
+    }
+
+    /* Combined Order CTA Bar */
+    .combo-cta {
+      background: var(--surface);
+      border: 1px solid var(--gold-border);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .combo-cta-text strong {
+      display: block;
+      font-size: 13px;
+      color: var(--ink);
+    }
+
+    .combo-cta-text span {
+      font-size: 11.5px;
+      color: var(--ink-muted);
+    }
+
+    /* Weekly Schedule List */
+    .schedule-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .schedule-row {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .schedule-row.is-today {
+      border-color: var(--gold);
+      background: var(--gold-soft);
+    }
+
+    .schedule-row.is-tomorrow {
+      border-color: var(--preorder-border);
+      background: #f6fef9;
+    }
+
+    .schedule-day-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--gold);
+      margin-bottom: 5px;
+    }
+
+    .schedule-row.is-tomorrow .schedule-day-label {
+      color: var(--green);
+    }
+
+    .schedule-menus {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .schedule-menu-item {
+      font-size: 12.5px;
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .schedule-menu-item span {
+      font-weight: 500;
+      color: var(--ink-muted);
+      font-size: 11.5px;
+    }
+
+    .btn-schedule-disabled {
+      flex-shrink: 0;
+      padding: 7px 10px;
+      border-radius: 8px;
+      background: #ecebe8;
+      color: #8a867e;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      border: 1px solid #dedbd4;
+      white-space: nowrap;
+    }
+
+    /* Payment Info Box */
+    .bank-box {
+      background: var(--surface);
+      border: 1px solid var(--gold-border);
+      border-radius: var(--radius-md);
+      padding: 13px 14px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .bank-box small {
+      display: block;
+      font-size: 11px;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-weight: 700;
+    }
+
+    .bank-box strong {
+      display: block;
+      font-size: 13.5px;
+      color: var(--ink);
+      margin-top: 2px;
+    }
+
+    /* Order Card (Pesanan Saya) */
+    .order-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .order-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 10px;
+      border-bottom: 1px dashed var(--border);
+      margin-bottom: 10px;
+    }
+
+    .order-no {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .order-tag-preorder {
+      display: inline-block;
+      margin-top: 3px;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--preorder-bg);
+      color: var(--preorder-text);
+      font-size: 10.5px;
+      font-weight: 700;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .status-pending {
+      background: var(--amber-bg);
+      color: var(--amber);
+      border: 1px solid var(--amber-border);
+    }
+
+    .status-paid {
+      background: var(--green-bg);
+      color: var(--green);
+      border: 1px solid var(--green-border);
+    }
+
+    .status-picked {
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+    }
+
+    .order-items {
+      font-size: 13px;
+      color: var(--ink);
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+
+    .order-total-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      margin-bottom: 11px;
+      color: var(--ink-secondary);
+    }
+
+    .order-total-row strong {
+      font-size: 15.5px;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .proof-preview {
+      margin: 8px 0 10px;
+      padding: 8px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 11.5px;
+      color: var(--ink-muted);
+    }
+
+    .proof-preview img {
+      width: 48px;
+      height: 48px;
+      border-radius: 8px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+    }
+
+    .order-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .empty-state {
+      background: var(--surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 32px 18px;
+      text-align: center;
+      color: var(--ink-muted);
+    }
+
+    .empty-state .empty-icon {
+      font-size: 32px;
+      margin-bottom: 8px;
+    }
+
+    .empty-state strong {
+      display: block;
+      color: var(--ink);
+      font-size: 15px;
+      margin-bottom: 4px;
+    }
+
+    /* Admin UI */
+    .admin-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--ink);
+      color: #ffffff;
+      padding: 13px 14px;
+      border-radius: var(--radius-md);
+      margin-bottom: 12px;
+      border: 1px solid var(--gold);
+    }
+
+    .admin-topbar h2 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 800;
+      color: #f6dc8d;
+    }
+
+    .admin-topbar small {
+      display: block;
+      font-size: 11.5px;
+      color: #d4d4d4;
+    }
+
+    .admin-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: #ece8df;
+      padding: 4px;
+      border-radius: 12px;
+      margin-bottom: 14px;
+    }
+
+    .admin-tab-btn {
+      padding: 8px 6px;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-secondary);
+      transition: all 0.15s ease;
+    }
+
+    .admin-tab-btn.active {
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: var(--shadow-xs);
+    }
+
+    /* Low Stock Blinking Banner */
+    @keyframes pulseWarning {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(217, 119, 6, 0.35); background: #fef3c7; }
+      50% { box-shadow: 0 0 0 6px rgba(217, 119, 6, 0); background: #fde68a; }
+    }
+
+    .low-stock-alert {
+      border: 2px solid #d97706;
+      border-radius: var(--radius-md);
+      padding: 13px;
+      margin-bottom: 12px;
+      animation: pulseWarning 1.6s infinite;
+    }
+
+    .low-stock-alert h4 {
+      margin: 0 0 8px;
+      font-size: 13px;
+      font-weight: 800;
+      color: #78350f;
+      line-height: 1.4;
+    }
+
+    .low-stock-btns {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 9px;
+    }
+
+    .low-stock-story {
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px dashed #b45309;
+      border-radius: 10px;
+      padding: 9px 10px;
+      font-size: 11.5px;
+      color: #451a03;
+    }
+
+    /* Holiday Toggle Card in Admin */
+    .holiday-toggle-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 13px 14px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .holiday-toggle-card.is-on {
+      background: var(--red-bg);
+      border-color: var(--red);
+    }
+
+    .holiday-toggle-btn {
+      padding: 10px 14px;
+      border-radius: 11px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .holiday-toggle-btn.off {
+      background: var(--ink);
+      color: #ffffff;
+    }
+
+    .holiday-toggle-btn.on {
+      background: var(--red);
+      color: #ffffff;
+    }
+
+    /* Recap Cards */
+    .stat-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .stat-card.dark {
+      background: var(--ink);
+      color: #ffffff;
+      border-color: var(--gold);
+    }
+
+    .stat-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 4px;
+    }
+
+    .stat-card.dark .stat-label {
+      color: #d6c28e;
+    }
+
+    .stat-value {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.2;
+    }
+
+    .stat-card.dark .stat-value {
+      color: #ffffff;
+    }
+
+    .stat-sub {
+      font-size: 11.5px;
+      color: var(--ink-secondary);
+      margin-top: 4px;
+    }
+
+    .stat-card.dark .stat-sub {
+      color: #d4d4d4;
+    }
+
+    .admin-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .admin-panel h3 {
+      margin: 0 0 10px;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .admin-order-row {
+      padding: 10px 0;
+      border-top: 1px solid #f2eee6;
+    }
+
+    .admin-order-row:first-of-type {
+      border-top: none;
+      padding-top: 2px;
+    }
+
+    .admin-order-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .admin-order-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    /* Form Controls */
+    .form-group {
+      margin-bottom: 11px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-secondary);
+      margin-bottom: 4px;
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      background: var(--surface);
+      color: var(--ink);
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    .form-input:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(184, 138, 46, 0.14);
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .img-edit-preview {
+      width: 100%;
+      height: 125px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      margin-bottom: 8px;
+      background: #eee9de;
+    }
+
+    /* WA Template Cards */
+    .wa-template-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 13px;
+      margin-bottom: 10px;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .wa-template-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .wa-template-head strong {
+      font-size: 13px;
+      color: var(--ink);
+    }
+
+    .wa-template-text {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 11px;
+      font-size: 12px;
+      color: var(--ink-secondary);
+      white-space: pre-wrap;
+      word-break: break-word;
+      line-height: 1.5;
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 560px;
+      height: var(--nav-height);
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      z-index: 45;
+      padding: 6px 6px env(safe-area-inset-bottom, 6px);
+      box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.05);
+    }
+
+    .nav-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      color: var(--ink-muted);
+      font-size: 11px;
+      font-weight: 700;
+      border-radius: 12px;
+      position: relative;
+      transition: color 0.15s ease, background 0.15s ease;
+    }
+
+    .nav-btn.active {
+      color: var(--ink);
+      background: var(--gold-soft);
+    }
+
+    .nav-btn.active .nav-icon {
+      color: var(--gold);
+    }
+
+    .nav-icon {
+      font-size: 19px;
+      line-height: 1;
+    }
+
+    .nav-badge {
+      position: absolute;
+      top: 4px;
+      right: calc(50% - 20px);
+      min-width: 17px;
+      height: 17px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: var(--gold);
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 20, 20, 0.56);
+      backdrop-filter: blur(3px);
+      z-index: 60;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 0;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 560px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border-radius: 22px 22px 0 0;
+      padding: 18px 18px 24px;
+      box-shadow: 0 -10px 36px rgba(0, 0, 0, 0.2);
+      animation: sheetUp 0.22s ease;
+    }
+
+    @media (min-width: 600px) {
+      .modal-backdrop {
+        align-items: center;
+        padding: 18px;
+      }
+      .modal-sheet {
+        border-radius: 22px;
+        max-width: 480px;
+      }
+    }
+
+    @keyframes sheetUp {
+      from { transform: translateY(24px); opacity: 0.7; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 11px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-head h3 {
+      margin: 0;
+      font-size: 16.5px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .modal-close {
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      background: #f3f1ec;
+      color: var(--ink);
+      font-size: 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Order Qty Row inside Modal */
+    .qty-menu-card {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 11px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      margin-bottom: 10px;
+      background: var(--surface-soft);
+    }
+
+    .qty-menu-card.disabled-item {
+      opacity: 0.55;
+      background: #f5f5f4;
+    }
+
+    .qty-menu-thumb {
+      width: 58px;
+      height: 58px;
+      border-radius: 10px;
+      object-fit: cover;
+      flex-shrink: 0;
+      background: #e9e4d9;
+    }
+
+    .qty-menu-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .qty-menu-info strong {
+      display: block;
+      font-size: 13.5px;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+
+    .qty-menu-info span {
+      display: block;
+      font-size: 12px;
+      color: var(--gold);
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .qty-menu-info small {
+      display: block;
+      font-size: 11px;
+      color: var(--ink-muted);
+    }
+
+    .qty-stepper {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 4px;
+    }
+
+    .qty-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      background: #f3f1ec;
+      color: var(--ink);
+      font-size: 16px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .qty-btn:hover:not(:disabled) {
+      background: var(--gold-soft);
+      color: var(--gold);
+    }
+
+    .qty-val {
+      min-width: 22px;
+      text-align: center;
+      font-weight: 800;
+      font-size: 14px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .order-summary-bar {
+      background: var(--ink);
+      color: #ffffff;
+      border-radius: 14px;
+      padding: 13px 15px;
+      margin: 14px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border: 1px solid var(--gold);
+    }
+
+    .order-summary-bar small {
+      display: block;
+      font-size: 11px;
+      color: #d6c28e;
+    }
+
+    .order-summary-bar strong {
+      font-size: 19px;
+      font-variant-numeric: tabular-nums;
+      color: #ffffff;
+    }
+
+    /* PIN Modal */
+    .pin-dots {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      margin: 14px 0 12px;
+    }
+
+    .pin-dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 999px;
+      border: 2px solid var(--border-strong);
+      background: transparent;
+      transition: all 0.15s ease;
+    }
+
+    .pin-dot.filled {
+      background: var(--ink);
+      border-color: var(--gold);
+      transform: scale(1.1);
+    }
+
+    .pin-error {
+      min-height: 20px;
+      text-align: center;
+      color: var(--red);
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .pin-keypad {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 9px;
+      max-width: 280px;
+      margin: 0 auto 12px;
+    }
+
+    .pin-key {
+      height: 50px;
+      border-radius: 13px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.12s ease, transform 0.08s ease;
+    }
+
+    .pin-key:active {
+      background: var(--gold-soft);
+      transform: scale(0.96);
+    }
+
+    .pin-key.key-action {
+      font-size: 13px;
+      font-weight: 800;
+      background: #f2efe8;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-6px); }
+      40%, 80% { transform: translateX(6px); }
+    }
+
+    .shake {
+      animation: shake 0.32s ease;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: calc(var(--nav-height) + 16px);
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: rgba(20, 20, 20, 0.94);
+      color: #ffffff;
+      border: 1px solid var(--gold);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      z-index: 90;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      max-width: 90%;
+      text-align: center;
+      box-shadow: var(--shadow-md);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .divider {
+      height: 1px;
+      background: var(--border);
+      margin: 14px 0;
+    }
+
+    .helper-text {
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      margin-top: 4px;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .preset-chip {
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-border);
+      color: #7c5812;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+
+    @media (max-width: 360px) {
+      .today-grid {
+        gap: 8px;
+      }
+      .menu-name {
+        font-size: 13px;
+      }
+      .menu-price {
+        font-size: 13px;
+      }
+      .btn {
+        font-size: 11.5px;
+        padding: 9px 8px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sticky Countdown Banner -->
+    <div id="countdownBar" class="countdown-bar open" role="status" aria-live="polite">
+      <span class="countdown-pill" id="countdownPill">BUKA</span>
+      <span id="countdownText">CLOSE ORDER JAM 12.00 - Memuat...</span>
+    </div>
+
+    <!-- Brand Header -->
+    <header class="brand-header">
+      <div class="brand-top">
+        <div class="brand-mark">
+          <div class="brand-logo" aria-hidden="true">NAL</div>
+          <div>
+            <h1 class="brand-title">NAL Daily Feast</h1>
+            <p class="brand-tagline">Masakan Rumahan, Rasa Juara - Tiap Hari Beda, Tiap Hari Enak</p>
+          </div>
+        </div>
+        <div class="day-chip" id="headerDayChip">
+          <span id="headerDayName">Hari Ini</span>
+          <small id="headerDateText">-</small>
+        </div>
+      </div>
+      <div class="info-strip">
+        <span class="info-item">📍 Ambil: <strong>Cipomdoh</strong></span>
+        <span class="info-item">🕛 Jam Ambil: <strong>12.00 - 13.00 WIB</strong></span>
+        <span class="info-item">⏰ Pengingat: <strong>11.30 WIB</strong></span>
+      </div>
+    </header>
+
+    <!-- PAGE 1: MENU HARI INI -->
+    <main id="page-menu" class="page-view active">
+      <div id="holidayBannerSlot"></div>
+
+      <div class="section-head">
+        <h2 class="section-title" id="todaySectionTitle">Menu Ready Hari Ini</h2>
+        <span class="section-sub" id="todaySectionSub">2 Menu Pilihan</span>
+      </div>
+
+      <div id="todayMenuGrid" class="today-grid"></div>
+
+      <div id="comboCtaSlot"></div>
+
+      <div class="section-head" style="margin-top: 8px;">
+        <h2 class="section-title">Jadwal Minggu Ini</h2>
+        <span class="section-sub">Hari lain hanya info jadwal</span>
+      </div>
+      <div id="homeScheduleList" class="schedule-list"></div>
+    </main>
+
+    <!-- PAGE 2: JADWAL MINGGU INI -->
+    <section id="page-jadwal" class="page-view">
+      <div class="section-head">
+        <h2 class="section-title">Jadwal Menu Lengkap</h2>
+        <span class="section-sub">Senin – Minggu</span>
+      </div>
+      <div class="bank-box" style="margin-bottom: 14px;">
+        <div>
+          <small>Menu Besok (<span id="jadwalTomorrowLabel">-</span>)</small>
+          <strong id="jadwalTomorrowMenus">-</strong>
+        </div>
+        <button id="btnJadwalPreorder" class="btn btn-sm btn-preorder" style="flex-shrink:0;" onclick="openPreOrderModal()">Book Besok</button>
+      </div>
+      <div id="fullScheduleList" class="schedule-list"></div>
+    </section>
+
+    <!-- PAGE 3: PESANAN SAYA -->
+    <section id="page-pesanan" class="page-view">
+      <div class="section-head">
+        <h2 class="section-title">Pesanan Saya</h2>
+        <span class="section-sub" id="myOrdersCountLabel">0 pesanan</span>
+      </div>
+
+      <div class="bank-box">
+        <div>
+          <small>Rekening Pembayaran Resmi</small>
+          <strong>SEABANK 901128596300</strong>
+          <div style="font-size:12px; color:var(--ink-secondary);">a.n. Nur Atikah Lubis</div>
+        </div>
+        <button class="btn btn-sm btn-outline" onclick="copyText('901128596300', 'Nomor rekening SEABANK berhasil disalin!')">📋 Salin</button>
+      </div>
+
+      <div id="pickupReminderCard"></div>
+      <div id="myOrdersList"></div>
+    </section>
+
+    <!-- PAGE 4: ADMIN (PRIVAT - HANYA TAMPIL SETELAH PIN BENAR) -->
+    <section id="page-admin" class="page-view">
+      <div id="adminContentRoot"></div>
+    </section>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav" aria-label="Navigasi Utama">
+      <button class="nav-btn active" id="nav-menu" onclick="switchTab('menu')">
+        <span class="nav-icon">🍱</span>
+        <span>Menu</span>
+      </button>
+      <button class="nav-btn" id="nav-jadwal" onclick="switchTab('jadwal')">
+        <span class="nav-icon">📅</span>
+        <span>Jadwal</span>
+      </button>
+      <button class="nav-btn" id="nav-pesanan" onclick="switchTab('pesanan')">
+        <span class="nav-icon">🧾</span>
+        <span>Pesanan</span>
+        <span class="nav-badge" id="navOrderBadge" style="display:none;">0</span>
+      </button>
+      <button class="nav-btn" id="nav-admin" onclick="handleAdminNavClick()">
+        <span class="nav-icon" id="navAdminIcon">🔒</span>
+        <span>Admin</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- MODAL: ORDER HARI INI / PRE-ORDER BESOK -->
+  <div id="orderModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="orderModalTitle">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h3 id="orderModalTitle">Pesan Menu Hari Ini</h3>
+        <button class="modal-close" onclick="closeModal('orderModal')" aria-label="Tutup">✕</button>
+      </div>
+      <div id="orderModalSubtitle" style="font-size:12px; color:var(--ink-muted); margin-bottom:12px;"></div>
+      <div id="orderModalItems"></div>
+
+      <div class="form-group" style="margin-top:12px;">
+        <label class="form-label" for="orderCustomerName">Nama Pemesan (opsional)</label>
+        <input id="orderCustomerName" class="form-input" type="text" placeholder="Contoh: Kak Dini" />
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="orderCustomerNote">Catatan (opsional)</label>
+        <input id="orderCustomerNote" class="form-input" type="text" placeholder="Contoh: Sambal dipisah / tidak pedas" />
+      </div>
+
+      <div class="order-summary-bar">
+        <div>
+          <small id="orderSummaryCount">0 porsi dipilih</small>
+          <strong id="orderSummaryTotal">Rp 0</strong>
+        </div>
+        <div style="text-align:right; font-size:11px; color:#d6c28e;">
+          Ambil 12.00 - 13.00<br />Lokasi: Cipomdoh
+        </div>
+      </div>
+
+      <button id="btnSubmitOrder" class="btn btn-wa" onclick="submitOrder()">
+        💬 Buat Pesanan & Lanjut ke WhatsApp
+      </button>
+    </div>
+  </div>
+
+  <!-- MODAL: KONFIRMASI PESANAN BERHASIL -->
+  <div id="orderSuccessModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h3>Pesanan Berhasil Dibuat ✨</h3>
+        <button class="modal-close" onclick="closeModal('orderSuccessModal')" aria-label="Tutup">✕</button>
+      </div>
+      <div id="orderSuccessBody"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: UPLOAD BUKTI / KONFIRMASI PEMBAYARAN -->
+  <div id="payModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h3>Konfirmasi Pembayaran</h3>
+        <button class="modal-close" onclick="closeModal('payModal')" aria-label="Tutup">✕</button>
+      </div>
+      <div id="payModalInfo" style="margin-bottom:12px;"></div>
+      <div class="form-group">
+        <label class="form-label" for="payProofInput">Upload Bukti Transfer (Opsional)</label>
+        <input id="payProofInput" class="form-input" type="file" accept="image/*" onchange="handleProofFileChange(event)" />
+        <div class="helper-text">Bisa langsung klik konfirmasi di bawah atau lampirkan screenshot bukti transfer SEABANK.</div>
+      </div>
+      <div id="payProofPreviewWrap" style="display:none; margin-bottom:12px;">
+        <img id="payProofPreviewImg" src="" alt="Preview bukti transfer" style="width:100%; max-height:180px; object-fit:contain; border-radius:10px; border:1px solid var(--border); background:#f5f5f4;" />
+      </div>
+      <button class="btn btn-gold" onclick="confirmPaymentSuccess()">✅ Konfirmasi Saya Sudah Bayar</button>
+    </div>
+  </div>
+
+  <!-- MODAL: PIN ADMIN -->
+  <div id="pinModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="pinModalTitle">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h3 id="pinModalTitle">🔐 Masukkan PIN Admin</h3>
+        <button class="modal-close" onclick="closeModal('pinModal')" aria-label="Tutup">✕</button>
+      </div>
+      <p style="text-align:center; font-size:12.5px; color:var(--ink-muted); margin:0 0 6px;">
+        Halaman Rekap Privat khusus penjual NAL Daily Feast
+      </p>
+      <div id="pinDots" class="pin-dots">
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+      </div>
+      <div id="pinErrorMsg" class="pin-error"></div>
+      <div class="pin-keypad">
+        <button class="pin-key" onclick="pinPress('1')">1</button>
+        <button class="pin-key" onclick="pinPress('2')">2</button>
+        <button class="pin-key" onclick="pinPress('3')">3</button>
+        <button class="pin-key" onclick="pinPress('4')">4</button>
+        <button class="pin-key" onclick="pinPress('5')">5</button>
+        <button class="pin-key" onclick="pinPress('6')">6</button>
+        <button class="pin-key" onclick="pinPress('7')">7</button>
+        <button class="pin-key" onclick="pinPress('8')">8</button>
+        <button class="pin-key" onclick="pinPress('9')">9</button>
+        <button class="pin-key key-action" onclick="pinClear()">Hapus</button>
+        <button class="pin-key" onclick="pinPress('0')">0</button>
+        <button class="pin-key key-action" onclick="pinBackspace()">⌫</button>
+      </div>
+      <div style="text-align:center;">
+        <input id="pinHiddenInput" type="password" inputmode="numeric" maxlength="4" placeholder="Atau ketik 4 digit PIN di sini" class="form-input" style="max-width:240px; text-align:center; letter-spacing:0.3em; font-weight:700;" oninput="handlePinTyping(this.value)" />
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: GANTI PIN -->
+  <div id="changePinModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h3>🔑 Ganti PIN Admin</h3>
+        <button class="modal-close" onclick="closeModal('changePinModal')" aria-label="Tutup">✕</button>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="oldPinInput">PIN Lama (4 angka)</label>
+        <input id="oldPinInput" class="form-input" type="password" inputmode="numeric" maxlength="4" placeholder="****" />
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="newPinInput">PIN Baru (4 angka)</label>
+        <input id="newPinInput" class="form-input" type="password" inputmode="numeric" maxlength="4" placeholder="****" />
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="confirmPinInput">Ulangi PIN Baru (4 angka)</label>
+        <input id="confirmPinInput" class="form-input" type="password" inputmode="numeric" maxlength="4" placeholder="****" />
+      </div>
+      <div id="changePinError" class="pin-error" style="text-align:left;"></div>
+      <button class="btn btn-primary" onclick="saveNewPin()">Simpan PIN Baru</button>
+    </div>
+  </div>
+
+  <!-- MODAL: KONFIRMASI UMUM (RESET HARIAN, DLL) -->
+  <div id="confirmModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h3 id="confirmModalTitle">Konfirmasi</h3>
+        <button class="modal-close" onclick="closeModal('confirmModal')" aria-label="Tutup">✕</button>
+      </div>
+      <p id="confirmModalMessage" style="font-size:13.5px; color:var(--ink-secondary); margin:0 0 18px;"></p>
+      <div class="form-row-2">
+        <button class="btn btn-outline" onclick="closeModal('confirmModal')">Batal</button>
+        <button id="confirmModalOkBtn" class="btn btn-danger-solid" onclick="executeConfirmAction()">Ya, Lanjutkan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    /* ============================================================
+       NAL DAILY FEAST - COMPLETE SINGLE-FILE APPLICATION LOGIC
+       ============================================================ */
+
+    const STORE_CONFIG = {
+      name: "NAL Daily Feast",
+      tagline: "Masakan Rumahan, Rasa Juara - Tiap Hari Beda, Tiap Hari Enak",
+      waDisplay: "081260574109",
+      waNumber: "6281260574109",
+      rekening: "SEABANK 901128596300 a.n. Nur Atikah Lubis",
+      lokasi: "Cipomdoh",
+      jamAmbil: "12.00 - 13.00 WIB",
+      jamPengingat: "11.30 WIB",
+      defaultPin: "1234",
+      defaultCloseOrder: "12:00"
+    };
+
+    const DAY_NAMES = ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
+    const MONTH_NAMES = [
+      "Januari", "Februari", "Maret", "April", "Mei", "Juni",
+      "Juli", "Agustus", "September", "Oktober", "November", "Desember"
+    ];
+
+    const DISH_IMAGES = {
+      "Nasi Ayam Geprek": "https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?auto=format&fit=crop&w=800&q=80",
+      "Nasi Ayam Bawang Putih": "https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=800&q=80",
+      "Nasi Ayam Katsu": "https://images.unsplash.com/photo-1604908554025-e477d54e85e0?auto=format&fit=crop&w=800&q=80",
+      "Nasi Kakap Panggang": "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=800&q=80",
+      "Nasi Cumi Tumis": "https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=800&q=80",
+      "Nasi Daging Slice Tumis": "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80",
+      "Nasi Goreng Kampung": "https://images.unsplash.com/photo-1603133872878-684f208fb84b?auto=format&fit=crop&w=800&q=80"
+    };
+
+    // Index matches new Date().getDay(): 0 = Minggu, 1 = Senin, ..., 6 = Sabtu
+    const WEEKLY_DEFAULT_MENUS = {
+      1: [
+        {
+          id: "m1",
+          name: "Nasi Ayam Geprek",
+          price: 22000,
+          desc: "Ayam goreng crispy + sambal geprek + lalapan",
+          initialStock: 20,
+          image: DISH_IMAGES["Nasi Ayam Geprek"]
+        },
+        {
+          id: "m2",
+          name: "Nasi Ayam Bawang Putih",
+          price: 22000,
+          desc: "Ayam tumis bawang putih wangi gurih",
+          initialStock: 20,
+          image: DISH_IMAGES["Nasi Ayam Bawang Putih"]
+        }
+      ],
+      2: [
+        {
+          id: "m1",
+          name: "Nasi Ayam Bawang Putih",
+          price: 22000,
+          desc: "Ayam tumis bawang putih wangi gurih",
+          initialStock: 20,
+          image: DISH_IMAGES["Nasi Ayam Bawang Putih"]
+        },
+        {
+          id: "m2",
+          name: "Nasi Ayam Katsu",
+          price: 24000,
+          desc: "Chicken katsu crispy + saus katsu + kol segar",
+          initialStock: 20,
+          image: DISH_IMAGES["Nasi Ayam Katsu"]
+        }
+      ],
+      3: [
+        {
+          id: "m1",
+          name: "Nasi Kakap Panggang",
+          price: 28000,
+          desc: "Kakap panggang bumbu rempah + sambal matah",
+          initialStock: 15,
+          image: DISH_IMAGES["Nasi Kakap Panggang"]
+        },
+        {
+          id: "m2",
+          name: "Nasi Cumi Tumis",
+          price: 25000,
+          desc: "Cumi tumis pedas manis + bawang bombay",
+          initialStock: 15,
+          image: DISH_IMAGES["Nasi Cumi Tumis"]
+        }
+      ],
+      4: [
+        {
+          id: "m1",
+          name: "Nasi Cumi Tumis",
+          price: 25000,
+          desc: "Cumi tumis pedas manis",
+          initialStock: 15,
+          image: DISH_IMAGES["Nasi Cumi Tumis"]
+        },
+        {
+          id: "m2",
+          name: "Nasi Daging Slice Tumis",
+          price: 27000,
+          desc: "Daging slice tumis paprika saus lada hitam",
+          initialStock: 15,
+          image: DISH_IMAGES["Nasi Daging Slice Tumis"]
+        }
+      ],
+      5: [
+        {
+          id: "m1",
+          name: "Nasi Ayam Katsu",
+          price: 24000,
+          desc: "Chicken katsu crispy + saus katsu",
+          initialStock: 20,
+          image: DISH_IMAGES["Nasi Ayam Katsu"]
+        },
+        {
+          id: "m2",
+          name: "Nasi Ayam Geprek",
+          price: 22000,
+          desc: "Ayam goreng crispy + sambal geprek",
+          initialStock: 20,
+          image: DISH_IMAGES["Nasi Ayam Geprek"]
+        }
+      ],
+      6: [
+        {
+          id: "m1",
+          name: "Nasi Goreng Kampung",
+          price: 20000,
+          desc: "Nasi goreng kampung + telur + kerupuk",
+          initialStock: 25,
+          image: DISH_IMAGES["Nasi Goreng Kampung"]
+        },
+        {
+          id: "m2",
+          name: "Nasi Ayam Geprek",
+          price: 22000,
+          desc: "Ayam goreng crispy + sambal geprek",
+          initialStock: 20,
+          image: DISH_IMAGES["Nasi Ayam Geprek"]
+        }
+      ],
+      0: [
+        {
+          id: "m1",
+          name: "Nasi Daging Slice Tumis",
+          price: 27000,
+          desc: "Daging slice tumis paprika saus lada hitam",
+          initialStock: 15,
+          image: DISH_IMAGES["Nasi Daging Slice Tumis"]
+        },
+        {
+          id: "m2",
+          name: "Nasi Kakap Panggang",
+          price: 28000,
+          desc: "Kakap panggang bumbu rempah + sambal matah",
+          initialStock: 15,
+          image: DISH_IMAGES["Nasi Kakap Panggang"]
+        }
+      ]
+    };
+
+    const STORAGE_KEY = "nal_daily_feast_v1";
+
+    // Runtime UI state (NOT stored unlocked in localStorage for security)
+    let appState = null;
+    let activeTab = "menu";
+    let adminSubTab = "rekap"; // rekap | editor | templates
+    let isAdminUnlocked = false;
+    let pinBuffer = "";
+    let orderModalMode = "today"; // today | preorder
+    let orderDraft = { qty1: 0, qty2: 0 };
+    let activePayOrderId = null;
+    let pendingProofDataUrl = "";
+    let pendingConfirmCallback = null;
+    let dismissedLowStockMap = {}; // { "m1": stockAtDismiss, "m2": stockAtDismiss }
+    let selectedTemplateOrderId = "";
+    let selectedSoldOutSlot = "m1";
+    let editorImages = { m1: "", m2: "" };
+    let toastTimer = null;
+
+    /* ============================================================
+       DATE & FORMATTING HELPERS
+       ============================================================ */
+    function getDateKey(dateObj) {
+      const y = dateObj.getFullYear();
+      const m = String(dateObj.getMonth() + 1).padStart(2, "0");
+      const d = String(dateObj.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    }
+
+    function getTodayDate() {
+      return new Date();
+    }
+
+    function getTomorrowDate() {
+      const d = new Date();
+      d.setDate(d.getDate() + 1);
+      return d;
+    }
+
+    function formatIndonesianDate(dateObj) {
+      return `${DAY_NAMES[dateObj.getDay()]}, ${dateObj.getDate()} ${MONTH_NAMES[dateObj.getMonth()]} ${dateObj.getFullYear()}`;
+    }
+
+    function formatShortDate(dateObj) {
+      return `${dateObj.getDate()} ${MONTH_NAMES[dateObj.getMonth()].slice(0, 3)} ${dateObj.getFullYear()}`;
+    }
+
+    function formatTimeDot(dateObj) {
+      const hh = String(dateObj.getHours()).padStart(2, "0");
+      const mm = String(dateObj.getMinutes()).padStart(2, "0");
+      return `${hh}.${mm}`;
+    }
+
+    function formatCloseTimeLabel(hhmm) {
+      return (hhmm || "12:00").replace(":", ".");
+    }
+
+    function formatRp(num) {
+      const n = Math.max(0, Number(num) || 0);
+      return n.toLocaleString("id-ID");
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function getDishFallbackSvg(dishName) {
+      const title = (dishName || "NAL Daily Feast").slice(0, 28);
+      const icons = {
+        "Geprek": "🍗",
+        "Bawang": "🧄",
+        "Katsu": "🍛",
+        "Kakap": "🐟",
+        "Cumi": "🦑",
+        "Daging": "🥩",
+        "Goreng": "🍳"
+      };
+      let icon = "🍱";
+      for (const k in icons) {
+        if (title.toLowerCase().includes(k.toLowerCase())) {
+          icon = icons[k];
+          break;
+        }
+      }
+      const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='600' height='450' viewBox='0 0 600 450'>
+        <defs>
+          <linearGradient id='g' x1='0' y1='0' x2='1' y2='1'>
+            <stop offset='0%' stop-color='#1f1c16'/>
+            <stop offset='100%' stop-color='#3c3019'/>
+          </linearGradient>
+        </defs>
+        <rect width='600' height='450' fill='url(#g)'/>
+        <circle cx='300' cy='185' r='82' fill='rgba(212,175,55,0.16)' stroke='#d4af37' stroke-width='2.5'/>
+        <text x='300' y='210' font-size='72' text-anchor='middle'>${icon}</text>
+        <text x='300' y='318' font-family='Georgia, serif' font-size='26' font-weight='bold' fill='#f8e4a8' text-anchor='middle'>${title.replace(/&/g, "&amp;")}</text>
+        <text x='300' y='354' font-family='sans-serif' font-size='15' letter-spacing='3' fill='#cbb67c' text-anchor='middle'>NAL DAILY FEAST</text>
+      </svg>`;
+      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+    }
+
+    /* ============================================================
+       STATE & LOCALSTORAGE PERSISTENCE
+       ============================================================ */
+    function cloneDefaultDayMenus(dayIdx) {
+      return WEEKLY_DEFAULT_MENUS[dayIdx].map(item => ({
+        id: item.id,
+        name: item.name,
+        price: item.price,
+        desc: item.desc,
+        initialStock: item.initialStock,
+        stock: item.initialStock,
+        image: item.image
+      }));
+    }
+
+    function createFreshState() {
+      const today = getTodayDate();
+      const todayKey = getDateKey(today);
+      const tomorrowKey = getDateKey(getTomorrowDate());
+      return {
+        activeDate: todayKey,
+        pin: STORE_CONFIG.defaultPin,
+        closeOrderTime: STORE_CONFIG.defaultCloseOrder,
+        holidayMode: false,
+        todayMenus: cloneDefaultDayMenus(today.getDay()),
+        orders: [], // today's orders
+        orderSeq: 0,
+        preOrderDate: tomorrowKey,
+        preOrders: [], // tomorrow's pre-orders
+        preOrderSeq: 0,
+        myOrderIds: [] // orders placed by customer in this browser
+      };
+    }
+
+    function loadState() {
+      const today = getTodayDate();
+      const todayKey = getDateKey(today);
+      const tomorrowKey = getDateKey(getTomorrowDate());
+      let parsed = null;
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) parsed = JSON.parse(raw);
+      } catch (e) {
+        parsed = null;
+      }
+
+      if (!parsed || typeof parsed !== "object") {
+        appState = createFreshState();
+        saveState();
+        return;
+      }
+
+      // Preserve persistent settings
+      if (!parsed.pin) parsed.pin = STORE_CONFIG.defaultPin;
+      if (!parsed.closeOrderTime) parsed.closeOrderTime = STORE_CONFIG.defaultCloseOrder;
+      if (typeof parsed.holidayMode !== "boolean") parsed.holidayMode = false;
+      if (!Array.isArray(parsed.orders)) parsed.orders = [];
+      if (!Array.isArray(parsed.preOrders)) parsed.preOrders = [];
+      if (!Array.isArray(parsed.myOrderIds)) parsed.myOrderIds = [];
+
+      // Automatic daily rollover: menu kemarin otomatis hilang saat ganti hari!
+      if (parsed.activeDate !== todayKey) {
+        parsed.activeDate = todayKey;
+        parsed.todayMenus = cloneDefaultDayMenus(today.getDay());
+        parsed.orders = [];
+        parsed.orderSeq = 0;
+        parsed.holidayMode = false;
+        // Clean outdated pre-orders if their target date is older than today
+        if (parsed.preOrderDate !== tomorrowKey) {
+          parsed.preOrderDate = tomorrowKey;
+          parsed.preOrders = [];
+          parsed.preOrderSeq = 0;
+        }
+        parsed.myOrderIds = [];
+      }
+
+      // Ensure todayMenus valid
+      if (!Array.isArray(parsed.todayMenus) || parsed.todayMenus.length !== 2) {
+        parsed.todayMenus = cloneDefaultDayMenus(today.getDay());
+      }
+
+      appState = parsed;
+      saveState();
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        showToast("Penyimpanan penuh! Coba gunakan URL foto atau foto lebih kecil.");
+      }
+    }
+
+    function getTomorrowMenus() {
+      const tomorrowDay = getTomorrowDate().getDay();
+      return WEEKLY_DEFAULT_MENUS[tomorrowDay];
+    }
+
+    /* ============================================================
+       TIME & STORE STATUS LOGIC
+       ============================================================ */
+    function parseCloseTime(hhmm) {
+      const parts = (hhmm || "12:00").split(":");
+      const h = parseInt(parts[0], 10);
+      const m = parseInt(parts[1], 10);
+      return {
+        hour: isNaN(h) ? 12 : h,
+        minute: isNaN(m) ? 0 : m
+      };
+    }
+
+    function getCloseOrderStatus() {
+      const now = new Date();
+      const { hour, minute } = parseCloseTime(appState.closeOrderTime);
+      const closeTarget = new Date(now.getFullYear(), now.getMonth(), now.getDate(), hour, minute, 0, 0);
+      const diffMs = closeTarget.getTime() - now.getTime();
+      const isClosedByTime = diffMs <= 0;
+      const totalSec = Math.max(0, Math.floor(diffMs / 1000));
+      const hrs = Math.floor(totalSec / 3600);
+      const mins = Math.floor((totalSec % 3600) / 60);
+      const secs = totalSec % 60;
+
+      const pickupRemindTarget = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 11, 30, 0, 0);
+      const isPickupReminderTime = now.getTime() >= pickupRemindTarget.getTime() && now.getHours() < 14;
+
+      return {
+        isClosedByTime,
+        hrs,
+        mins,
+        secs,
+        closeLabel: formatCloseTimeLabel(appState.closeOrderTime),
+        isPickupReminderTime
+      };
+    }
+
+    function isBothTodaySoldOut() {
+      return appState.todayMenus[0].stock <= 0 && appState.todayMenus[1].stock <= 0;
+    }
+
+    function isPreOrderActive() {
+      if (appState.holidayMode) return false;
+      const status = getCloseOrderStatus();
+      return status.isClosedByTime || isBothTodaySoldOut();
+    }
+
+    let lastCountdownClosedState = null;
+
+    function updateCountdownBanner() {
+      // Check day rollover live
+      const todayKey = getDateKey(getTodayDate());
+      if (appState && appState.activeDate !== todayKey) {
+        loadState();
+        renderAll();
+      }
+
+      const bar = document.getElementById("countdownBar");
+      const pill = document.getElementById("countdownPill");
+      const text = document.getElementById("countdownText");
+      const status = getCloseOrderStatus();
+
+      if (appState.holidayMode) {
+        bar.className = "countdown-bar holiday";
+        pill.textContent = "LIBUR";
+        text.textContent = "TOKO LIBUR HARI INI — Besok Buka Lagi";
+      } else if (status.isClosedByTime) {
+        bar.className = "countdown-bar closed";
+        pill.textContent = "CLOSE ORDER";
+        text.textContent = `CLOSE ORDER — Jam ${status.closeLabel} WIB terlewat • Book Besok dibuka`;
+      } else if (isBothTodaySoldOut()) {
+        bar.className = "countdown-bar closed";
+        pill.textContent = "SOLD OUT";
+        text.textContent = "SEMUA MENU HARI INI HABIS — Book Untuk Besok dibuka";
+      } else {
+        bar.className = "countdown-bar open";
+        pill.textContent = "OPEN";
+        const secStr = String(status.secs).padStart(2, "0");
+        text.textContent = `CLOSE ORDER JAM ${status.closeLabel} - Sisa ${status.hrs} Jam ${status.mins} Menit ${secStr} Detik`;
+      }
+
+      // Re-render menu buttons if close-order state just flipped
+      if (lastCountdownClosedState !== null && lastCountdownClosedState !== status.isClosedByTime) {
+        renderMenuPage();
+        renderJadwalPage();
+      }
+      lastCountdownClosedState = status.isClosedByTime;
+    }
+
+    /* ============================================================
+       ORDER SUMMARY & WHATSAPP LINK BUILDERS
+       ============================================================ */
+    function formatOrderItemsSummary(order) {
+      const parts = [];
+      if (order.qty1 > 0) parts.push(`${order.qty1}x ${order.menu1Name}`);
+      if (order.qty2 > 0) parts.push(`${order.qty2}x ${order.menu2Name}`);
+      return parts.join(" + ");
+    }
+
+    function formatOrderNumberDisplay(order) {
+      if (order.isPreOrder) {
+        return `#${order.seq} - ${order.time} (Pre-Order Besok)`;
+      }
+      return `#${order.seq} - ${order.time}`;
+    }
+
+    function buildCustomerWaUrl(order) {
+      const itemsText = formatOrderItemsSummary(order);
+      let msg = "";
+      if (order.isPreOrder) {
+        msg = `Halo ${STORE_CONFIG.name}, saya mau order ${itemsText} No. #${order.seq} - ${order.time} (Pre-Order Besok), Total Rp ${formatRp(order.total)}`;
+      } else {
+        msg = `Halo ${STORE_CONFIG.name}, saya mau order ${itemsText} No. #${order.seq} - ${order.time}, Total Rp ${formatRp(order.total)}`;
+      }
+      if (order.customerName) {
+        msg += `\nNama: ${order.customerName}`;
+      }
+      if (order.note) {
+        msg += `\nCatatan: ${order.note}`;
+      }
+      return `https://wa.me/${STORE_CONFIG.waNumber}?text=${encodeURIComponent(msg)}`;
+    }
+
+    function getSellerTemplates(sampleOrder) {
+      const tomorrow = getTomorrowMenus();
+      const tm1 = tomorrow[0].name;
+      const tm2 = tomorrow[1].name;
+      const m1 = appState.todayMenus[0];
+      const m2 = appState.todayMenus[1];
+      const soldMenu = selectedSoldOutSlot === "m1" ? m1 : m2;
+      const availMenu = selectedSoldOutSlot === "m1" ? m2 : m1;
+
+      const no = sampleOrder ? sampleOrder.seq : "1";
+      const jam = sampleOrder ? sampleOrder.time : formatTimeDot(new Date());
+      const isi = sampleOrder ? formatOrderItemsSummary(sampleOrder) : `1x ${m1.name} + 1x ${m2.name}`;
+      const total = sampleOrder ? formatRp(sampleOrder.total) : formatRp(m1.price + m2.price);
+
+      const preSample = appState.preOrders.length > 0 ? appState.preOrders[appState.preOrders.length - 1] : null;
+      const preNo = preSample ? preSample.seq : "1";
+      const preIsi = preSample ? formatOrderItemsSummary(preSample) : `1x ${tm1}`;
+      const preTotal = preSample ? formatRp(preSample.total) : formatRp(tomorrow[0].price);
+
+      const lowMenu = m1.stock <= m2.stock ? m1 : m2;
+
+      return [
+        {
+          id: "order_masuk",
+          title: "1. Order Masuk",
+          text: `Halo kak! Terima kasih sudah order di ${STORE_CONFIG.name} 🤍 Pesanan kamu: No. #${no} - ${jam}, Menu: ${isi}, Total: Rp ${total}. Silakan transfer ke ${STORE_CONFIG.rekening}. Setelah transfer, kirim bukti di sini ya kak.`
+        },
+        {
+          id: "bayar_berhasil",
+          title: "2. Pembayaran Berhasil",
+          text: `✅ PEMBAYARAN BERHASIL. Pembayaran kamu Rp ${total} sudah kami terima. Pesanan #${no} - ${jam} sedang disiapkan. Silakan ambil jam 12.00 - 13.00 di ${STORE_CONFIG.lokasi}. Tunjukin No. #${no} ya.`
+        },
+        {
+          id: "close_order",
+          title: "3. Close Order",
+          text: `Maaf ya kak, ${STORE_CONFIG.name} hari ini sudah CLOSE ORDER 🙏 Close Order jam ${formatCloseTimeLabel(appState.closeOrderTime)}. Besok menunya: ${tm1} & ${tm2}. Mau booking? Ketik: BOOK BESOK`
+        },
+        {
+          id: "sold_out_one",
+          title: "4. Sold Out Satu Menu",
+          hasMenuSwitch: true,
+          text: `Maaf kak, ${soldMenu.name} hari ini sudah SOLD OUT 🥺 Tapi ${availMenu.name} masih ada loh, mau yang itu?`
+        },
+        {
+          id: "sold_out_all",
+          title: "5. Sold Out Semua",
+          text: `Maaf kak, kedua menu hari ini sudah SOLD OUT. Besok ada ${tm1} & ${tm2} loh, mau booking dari sekarang?`
+        },
+        {
+          id: "pengingat_ambil",
+          title: "6. Pengingat Ambil (11.30 WIB)",
+          text: `Halo kak! Pesanan #${no} - ${jam} kamu sudah siap nih ✨ ${isi}. Jangan lupa diambil sebelum jam 13.00 ya kak, biar masih anget. Lokasi: ${STORE_CONFIG.lokasi}`
+        },
+        {
+          id: "preorder_besok",
+          title: "7. Pre-Order Besok",
+          text: `Halo kak! Pre-Order kamu untuk besok berhasil ✨ No. #${preNo} (Pre-Order Besok) - ${preIsi} - Total Rp ${preTotal}. Besok silakan ambil jam 12.00 - 13.00 ya kak. Makasih sudah booking di ${STORE_CONFIG.name}!`
+        },
+        {
+          id: "mode_libur",
+          title: "8. Pengumuman Toko Libur",
+          text: `Maaf ya kak, hari ini ${STORE_CONFIG.name} libur dulu ya, besok buka lagi dengan menu ${tm1} & ${tm2}. Terima kasih!`
+        },
+        {
+          id: "story_menipis",
+          title: "9. Story WA Stok Menipis",
+          text: `Buruan kak! ${lowMenu.name} tinggal ${lowMenu.stock} porsi lagi! Siapa cepat dia dapat. Order di web ${STORE_CONFIG.name} ya!`
+        }
+      ];
+    }
+
+    function getOrderSpecificTemplate(order, type) {
+      const isi = formatOrderItemsSummary(order);
+      const total = formatRp(order.total);
+      if (type === "preorder") {
+        return `Halo kak! Pre-Order kamu untuk besok berhasil ✨ No. #${order.seq} (Pre-Order Besok) - ${isi} - Total Rp ${total}. Besok silakan ambil jam 12.00 - 13.00 ya kak. Makasih sudah booking di ${STORE_CONFIG.name}!`;
+      }
+      if (type === "masuk") {
+        return `Halo kak! Terima kasih sudah order di ${STORE_CONFIG.name} 🤍 Pesanan kamu: No. #${order.seq} - ${order.time}, Menu: ${isi}, Total: Rp ${total}. Silakan transfer ke ${STORE_CONFIG.rekening}. Setelah transfer, kirim bukti di sini ya kak.`;
+      }
+      if (type === "lunas") {
+        return `✅ PEMBAYARAN BERHASIL. Pembayaran kamu Rp ${total} sudah kami terima. Pesanan #${order.seq} - ${order.time} sedang disiapkan. Silakan ambil jam 12.00 - 13.00 di ${STORE_CONFIG.lokasi}. Tunjukin No. #${order.seq} ya.`;
+      }
+      if (type === "ambil") {
+        return `Halo kak! Pesanan #${order.seq} - ${order.time} kamu sudah siap nih ✨ ${isi}. Jangan lupa diambil sebelum jam 13.00 ya kak, biar masih anget. Lokasi: ${STORE_CONFIG.lokasi}`;
+      }
+      return "";
+    }
+
+    /* ============================================================
+       RENDERING: HEADER & NAVIGATION
+       ============================================================ */
+    function renderHeader() {
+      const today = getTodayDate();
+      document.getElementById("headerDayName").textContent = DAY_NAMES[today.getDay()];
+      document.getElementById("headerDateText").textContent = formatShortDate(today);
+
+      // Update order badge on bottom nav (customer's own orders)
+      const myOrders = getCustomerVisibleOrders();
+      const badge = document.getElementById("navOrderBadge");
+      if (myOrders.length > 0) {
+        badge.textContent = String(myOrders.length);
+        badge.style.display = "inline-flex";
+      } else {
+        badge.style.display = "none";
+      }
+
+      document.getElementById("navAdminIcon").textContent = isAdminUnlocked ? "🔓" : "🔒";
+    }
+
+    function switchTab(tab) {
+      activeTab = tab;
+      ["menu", "jadwal", "pesanan", "admin"].forEach(t => {
+        document.getElementById(`page-${t}`).classList.toggle("active", t === tab);
+        document.getElementById(`nav-${t}`).classList.toggle("active", t === tab);
+      });
+      if (tab === "menu") renderMenuPage();
+      if (tab === "jadwal") renderJadwalPage();
+      if (tab === "pesanan") renderPesananPage();
+      if (tab === "admin") renderAdminPage();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function handleAdminNavClick() {
+      if (isAdminUnlocked) {
+        switchTab("admin");
+      } else {
+        openPinModal();
+      }
+    }
+
+    /* ============================================================
+       RENDERING: PAGE 1 - MENU HARI INI
+       ============================================================ */
+    function renderMenuPage() {
+      const today = getTodayDate();
+      const todayIdx = today.getDay();
+      const status = getCloseOrderStatus();
+      const bothSoldOut = isBothTodaySoldOut();
+      const holiday = appState.holidayMode;
+      const preorderOpen = isPreOrderActive();
+
+      // Holiday Banner
+      const holidaySlot = document.getElementById("holidayBannerSlot");
+      if (holiday) {
+        const tm = getTomorrowMenus();
+        holidaySlot.innerHTML = `
+          <div class="holiday-banner">
+            <div class="holiday-icon">🏮</div>
+            <h2>TOKO LIBUR HARI INI</h2>
+            <p>NAL Daily Feast Libur Dulu Ya, Besok Buka Lagi.<br/>
+            Menu besok: <strong>${escapeHtml(tm[0].name)}</strong> &amp; <strong>${escapeHtml(tm[1].name)}</strong></p>
+          </div>
+        `;
+      } else {
+        holidaySlot.innerHTML = "";
+      }
+
+      document.getElementById("todaySectionTitle").textContent = `Menu ${DAY_NAMES[todayIdx]} (Hari Ini)`;
+      document.getElementById("todaySectionSub").textContent = holiday
+        ? "Sedang Libur"
+        : preorderOpen
+        ? "Pre-Order Besok Dibuka"
+        : "2 Menu Ready Hari Ini";
+
+      // Today's 2 Side-by-Side Cards
+      const grid = document.getElementById("todayMenuGrid");
+      grid.innerHTML = appState.todayMenus.map((menu, idx) => {
+        const slotNum = idx + 1;
+        const isSoldOut = menu.stock <= 0;
+        const isLow = menu.stock > 0 && menu.stock <= 5;
+
+        let badgeClass = "badge-ready";
+        let badgeText = "READY HARI INI";
+        if (holiday) {
+          badgeClass = "badge-closed";
+          badgeText = "LIBUR";
+        } else if (status.isClosedByTime) {
+          badgeClass = "badge-closed";
+          badgeText = "CLOSE ORDER";
+        } else if (isSoldOut) {
+          badgeClass = "badge-soldout";
+          badgeText = "SOLD OUT";
+        }
+
+        let stockClass = "";
+        let stockText = `Sisa ${menu.stock} Porsi`;
+        if (isSoldOut) {
+          stockClass = "empty";
+          stockText = "Habis (0 Porsi)";
+        } else if (isLow) {
+          stockClass = "low";
+          stockText = `Sisa ${menu.stock} Porsi!`;
+        }
+
+        let statusNoticeHtml = "";
+        let actionBtnHtml = "";
+
+        if (holiday) {
+          actionBtnHtml = `<button class="btn btn-soldout" disabled>TOKO LIBUR HARI INI</button>`;
+        } else if (status.isClosedByTime) {
+          statusNoticeHtml = `<div class="closed-note">CLOSE ORDER, BESOK LAGI YA</div>`;
+          actionBtnHtml = `<button class="btn btn-preorder" onclick="openPreOrderModal()">✨ BOOK UNTUK BESOK</button>`;
+        } else if (bothSoldOut) {
+          statusNoticeHtml = `<div class="closed-note">HARI INI SOLD OUT</div>`;
+          actionBtnHtml = `<button class="btn btn-preorder" onclick="openPreOrderModal()">✨ BOOK UNTUK BESOK</button>`;
+        } else if (isSoldOut) {
+          actionBtnHtml = `<button class="btn btn-soldout" disabled>SOLD OUT</button>`;
+        } else {
+          actionBtnHtml = `<button class="btn btn-primary" onclick="openTodayOrderModal(${slotNum})">Pesan Menu ${slotNum}</button>`;
+        }
+
+        const safeImg = escapeHtml(menu.image || getDishFallbackSvg(menu.name));
+        return `
+          <article class="menu-card ${isSoldOut || holiday ? "sold-out" : ""}">
+            <div class="menu-img-wrap">
+              <img src="${safeImg}" data-dish="${escapeHtml(menu.name)}" alt="${escapeHtml(menu.name)}"
+                onerror="this.onerror=null;this.src=getDishFallbackSvg(this.dataset.dish)" />
+              <span class="badge-overlay ${badgeClass}">${badgeText}</span>
+              <span class="badge-slot">Menu ${slotNum}</span>
+            </div>
+            <div class="menu-body">
+              <h3 class="menu-name">${escapeHtml(menu.name)}</h3>
+              <p class="menu-desc">${escapeHtml(menu.desc)}</p>
+              <div class="menu-meta">
+                <span class="menu-price">Rp ${formatRp(menu.price)}</span>
+                <span class="stock-pill ${stockClass}">${stockText}</span>
+              </div>
+              ${statusNoticeHtml}
+              ${actionBtnHtml}
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      // Combo / Quick Action CTA
+      const comboSlot = document.getElementById("comboCtaSlot");
+      if (holiday) {
+        comboSlot.innerHTML = "";
+      } else if (preorderOpen) {
+        const tm = getTomorrowMenus();
+        const tmDay = DAY_NAMES[getTomorrowDate().getDay()];
+        comboSlot.innerHTML = `
+          <div class="combo-cta" style="border-color: var(--preorder-border); background: #f6fef9;">
+            <div class="combo-cta-text">
+              <strong>Pre-Order Menu ${tmDay} (Besok)</strong>
+              <span>${escapeHtml(tm[0].name)} &amp; ${escapeHtml(tm[1].name)}</span>
+            </div>
+            <button class="btn btn-sm btn-preorder" style="flex-shrink:0;" onclick="openPreOrderModal()">BOOK UNTUK BESOK</button>
+          </div>
+        `;
+      } else {
+        const canOrderBoth = appState.todayMenus[0].stock > 0 && appState.todayMenus[1].stock > 0;
+        comboSlot.innerHTML = `
+          <div class="combo-cta">
+            <div class="combo-cta-text">
+              <strong>${canOrderBoth ? "Mau pesan kedua menu sekaligus?" : "Pesan menu yang masih ready"}</strong>
+              <span>1 nomor antrian untuk kedua menu • Hitung total otomatis</span>
+            </div>
+            <button class="btn btn-sm btn-gold" style="flex-shrink:0;" onclick="openTodayOrderModal(0)">Pesan Sekarang</button>
+          </div>
+        `;
+      }
+
+      // Schedule of OTHER days below today's menu
+      const otherDaysOrder = [1, 2, 3, 4, 5, 6, 0].filter(d => d !== todayIdx);
+      const tomorrowIdx = getTomorrowDate().getDay();
+      document.getElementById("homeScheduleList").innerHTML = otherDaysOrder.map(d => {
+        const menus = WEEKLY_DEFAULT_MENUS[d];
+        const isTomorrow = d === tomorrowIdx;
+        return `
+          <div class="schedule-row ${isTomorrow ? "is-tomorrow" : ""}">
+            <div style="min-width:0;">
+              <div class="schedule-day-label">
+                ${DAY_NAMES[d]} ${isTomorrow ? "<span>• BESOK</span>" : ""}
+              </div>
+              <div class="schedule-menus">
+                <div class="schedule-menu-item">1. ${escapeHtml(menus[0].name)} <span>— Rp ${formatRp(menus[0].price)}</span></div>
+                <div class="schedule-menu-item">2. ${escapeHtml(menus[1].name)} <span>— Rp ${formatRp(menus[1].price)}</span></div>
+              </div>
+            </div>
+            <button class="btn-schedule-disabled" disabled>LIHAT JADWAL</button>
+          </div>
+        `;
+      }).join("");
+    }
+
+    /* ============================================================
+       RENDERING: PAGE 2 - JADWAL MINGGU INI
+       ============================================================ */
+    function renderJadwalPage() {
+      const todayIdx = getTodayDate().getDay();
+      const tomorrowIdx = getTomorrowDate().getDay();
+      const tm = getTomorrowMenus();
+
+      document.getElementById("jadwalTomorrowLabel").textContent = DAY_NAMES[tomorrowIdx];
+      document.getElementById("jadwalTomorrowMenus").textContent = `${tm[0].name} & ${tm[1].name}`;
+
+      const preBtn = document.getElementById("btnJadwalPreorder");
+      if (appState.holidayMode) {
+        preBtn.disabled = true;
+        preBtn.textContent = "Libur";
+      } else {
+        preBtn.disabled = false;
+        preBtn.textContent = "Book Besok";
+      }
+
+      const dayOrder = [1, 2, 3, 4, 5, 6, 0];
+      document.getElementById("fullScheduleList").innerHTML = dayOrder.map(d => {
+        const isToday = d === todayIdx;
+        const isTomorrow = d === tomorrowIdx;
+        const menus = isToday ? appState.todayMenus : WEEKLY_DEFAULT_MENUS[d];
+        return `
+          <div class="schedule-row ${isToday ? "is-today" : isTomorrow ? "is-tomorrow" : ""}">
+            <div style="min-width:0; flex:1;">
+              <div class="schedule-day-label">
+                ${DAY_NAMES[d]}
+                ${isToday ? "<span>• HARI INI</span>" : isTomorrow ? "<span>• BESOK</span>" : ""}
+              </div>
+              <div class="schedule-menus">
+                <div class="schedule-menu-item">
+                  1. ${escapeHtml(menus[0].name)} <span>— Rp ${formatRp(menus[0].price)}</span>
+                  <div style="font-size:11px; color:var(--ink-muted); font-weight:400;">${escapeHtml(menus[0].desc)}</div>
+                </div>
+                <div class="schedule-menu-item" style="margin-top:4px;">
+                  2. ${escapeHtml(menus[1].name)} <span>— Rp ${formatRp(menus[1].price)}</span>
+                  <div style="font-size:11px; color:var(--ink-muted); font-weight:400;">${escapeHtml(menus[1].desc)}</div>
+                </div>
+              </div>
+            </div>
+            ${isToday
+              ? `<button class="btn btn-sm btn-primary" style="flex-shrink:0;" onclick="switchTab('menu')">Lihat Menu</button>`
+              : `<button class="btn-schedule-disabled" disabled>LIHAT JADWAL</button>`
+            }
+          </div>
+        `;
+      }).join("");
+    }
+
+    /* ============================================================
+       RENDERING: PAGE 3 - PESANAN SAYA (CUSTOMER ONLY)
+       ============================================================ */
+    function getCustomerVisibleOrders() {
+      const idSet = new Set(appState.myOrderIds || []);
+      const todayMine = appState.orders.filter(o => idSet.has(o.id));
+      const preMine = appState.preOrders.filter(o => idSet.has(o.id));
+      return [...todayMine, ...preMine].sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+    }
+
+    function renderPesananPage() {
+      const list = getCustomerVisibleOrders();
+      document.getElementById("myOrdersCountLabel").textContent = `${list.length} pesanan`;
+
+      // Pickup reminder at >= 11.30 WIB for paid & unpicked today orders
+      const status = getCloseOrderStatus();
+      const paidUnpickedToday = list.filter(o => !o.isPreOrder && o.paid && !o.pickedUp);
+      const reminderSlot = document.getElementById("pickupReminderCard");
+      if (status.isPickupReminderTime && paidUnpickedToday.length > 0) {
+        reminderSlot.innerHTML = `
+          <div style="background:var(--gold-soft); border:1.5px solid var(--gold); border-radius:14px; padding:12px 14px; margin-bottom:12px; font-size:12.5px;">
+            <strong>⏰ Pengingat Pengambilan (${STORE_CONFIG.jamPengingat})</strong>
+            <div style="color:var(--ink-secondary); margin-top:2px;">
+              Pesananmu sudah siap / segera siap! Jangan lupa diambil jam <strong>${STORE_CONFIG.jamAmbil}</strong> di <strong>${STORE_CONFIG.lokasi}</strong> ya kak.
+            </div>
+          </div>
+        `;
+      } else {
+        reminderSlot.innerHTML = "";
+      }
+
+      const container = document.getElementById("myOrdersList");
+      if (list.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <div class="empty-icon">🍽️</div>
+            <strong>Belum Ada Pesanan</strong>
+            <p style="margin:0 0 14px; font-size:12.5px;">Pilih menu masakan rumahan hari ini atau booking untuk besok.</p>
+            <button class="btn btn-primary" style="max-width:220px;" onclick="switchTab('menu')">Lihat Menu Hari Ini</button>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = list.map(order => {
+        const itemsSummary = formatOrderItemsSummary(order);
+        const waUrl = buildCustomerWaUrl(order);
+        const statusHtml = order.paid
+          ? `<span class="status-badge status-paid">✅ PEMBAYARAN BERHASIL - ${order.isPreOrder ? "Pre-Order Besok tercatat" : "Pesanan sedang disiapkan"}</span>`
+          : `<span class="status-badge status-pending">⏳ Menunggu Pembayaran</span>`;
+
+        const pickedHtml = order.pickedUp
+          ? `<div style="margin-top:6px;"><span class="status-badge status-picked">📦 Sudah Diambil</span></div>`
+          : "";
+
+        const proofHtml = order.proofImage
+          ? `<div class="proof-preview"><img src="${order.proofImage}" alt="Bukti bayar" /><span>Bukti transfer sudah diupload</span></div>`
+          : "";
+
+        return `
+          <article class="order-card">
+            <div class="order-header">
+              <div>
+                <div class="order-no">No. ${escapeHtml(formatOrderNumberDisplay(order))}</div>
+                ${order.isPreOrder ? `<span class="order-tag-preorder">Pre-Order untuk ${escapeHtml(order.targetDayName || "Besok")}</span>` : `<div style="font-size:11.5px; color:var(--ink-muted); margin-top:2px;">Ambil hari ini • ${STORE_CONFIG.jamAmbil}</div>`}
+              </div>
+            </div>
+            <div style="margin-bottom:10px;">${statusHtml}${pickedHtml}</div>
+            <div class="order-items">${escapeHtml(itemsSummary)}</div>
+            ${order.customerName || order.note ? `<div style="font-size:11.5px; color:var(--ink-muted); margin-bottom:8px;">${order.customerName ? `Pemesan: ${escapeHtml(order.customerName)}` : ""}${order.customerName && order.note ? " • " : ""}${order.note ? `Catatan: ${escapeHtml(order.note)}` : ""}</div>` : ""}
+            <div class="order-total-row">
+              <span>Total Pembayaran</span>
+              <strong>Rp ${formatRp(order.total)}</strong>
+            </div>
+            ${proofHtml}
+            <div class="order-actions">
+              ${!order.paid ? `<button class="btn btn-gold" onclick="openPayModal('${order.id}')">💳 Saya Sudah Bayar / Upload Bukti</button>` : ""}
+              <a class="btn btn-wa" href="${waUrl}" target="_blank" rel="noopener noreferrer">💬 Lanjut ke WhatsApp</a>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    /* ============================================================
+       ORDER & PRE-ORDER MODAL FLOW
+       ============================================================ */
+    function openTodayOrderModal(preselectSlot) {
+      if (appState.holidayMode) {
+        showToast("Maaf, toko sedang libur hari ini.");
+        return;
+      }
+      if (isPreOrderActive()) {
+        openPreOrderModal();
+        return;
+      }
+
+      orderModalMode = "today";
+      const m1 = appState.todayMenus[0];
+      const m2 = appState.todayMenus[1];
+
+      orderDraft = {
+        qty1: (preselectSlot === 1 && m1.stock > 0) ? 1 : (preselectSlot === 0 && m1.stock > 0 ? 1 : 0),
+        qty2: (preselectSlot === 2 && m2.stock > 0) ? 1 : (preselectSlot === 0 && m2.stock > 0 ? 1 : 0)
+      };
+
+      // If user clicked combined CTA and only one has stock
+      if (orderDraft.qty1 === 0 && orderDraft.qty2 === 0) {
+        if (m1.stock > 0) orderDraft.qty1 = 1;
+        else if (m2.stock > 0) orderDraft.qty2 = 1;
+      }
+
+      document.getElementById("orderModalTitle").textContent = "Pesan Menu Hari Ini";
+      document.getElementById("orderModalSubtitle").textContent = "Bisa pilih Menu 1 saja, Menu 2 saja, atau keduanya sekaligus.";
+      document.getElementById("orderCustomerName").value = "";
+      document.getElementById("orderCustomerNote").value = "";
+      renderOrderModalBody();
+      openModal("orderModal");
+    }
+
+    function openPreOrderModal() {
+      if (appState.holidayMode) {
+        showToast("Maaf, toko sedang libur hari ini. Pre-Order tidak tersedia.");
+        return;
+      }
+
+      orderModalMode = "preorder";
+      const tmDay = DAY_NAMES[getTomorrowDate().getDay()];
+      orderDraft = { qty1: 1, qty2: 0 };
+
+      document.getElementById("orderModalTitle").textContent = `Pre-Order Besok (${tmDay})`;
+      document.getElementById("orderModalSubtitle").textContent = "Pilih Menu 1 Besok, Menu 2 Besok, atau keduanya sekaligus. Ambil besok jam 12.00 - 13.00 di Cipomdoh.";
+      document.getElementById("orderCustomerName").value = "";
+      document.getElementById("orderCustomerNote").value = "";
+      renderOrderModalBody();
+      openModal("orderModal");
+    }
+
+    function getActiveModalMenus() {
+      return orderModalMode === "preorder" ? getTomorrowMenus() : appState.todayMenus;
+    }
+
+    function renderOrderModalBody() {
+      const menus = getActiveModalMenus();
+      const isPre = orderModalMode === "preorder";
+      const max1 = isPre ? 99 : Math.max(0, menus[0].stock);
+      const max2 = isPre ? 99 : Math.max(0, menus[1].stock);
+
+      const renderRow = (menu, idx, qty, maxStock) => {
+        const disabled = !isPre && maxStock <= 0;
+        const safeImg = escapeHtml(menu.image || getDishFallbackSvg(menu.name));
+        return `
+          <div class="qty-menu-card ${disabled ? "disabled-item" : ""}">
+            <img class="qty-menu-thumb" src="${safeImg}" data-dish="${escapeHtml(menu.name)}" alt="${escapeHtml(menu.name)}"
+              onerror="this.onerror=null;this.src=getDishFallbackSvg(this.dataset.dish)" />
+            <div class="qty-menu-info">
+              <strong>${escapeHtml(menu.name)}</strong>
+              <span>Rp ${formatRp(menu.price)}</span>
+              <small>${isPre ? "Menu Besok • Siap Dipesan" : disabled ? "SOLD OUT" : `Tersisa ${maxStock} porsi`}</small>
+            </div>
+            <div class="qty-stepper">
+              <button class="qty-btn" onclick="changeDraftQty(${idx}, -1)" ${qty <= 0 || disabled ? "disabled" : ""}>−</button>
+              <span class="qty-val">${qty}</span>
+              <button class="qty-btn" onclick="changeDraftQty(${idx}, 1)" ${qty >= maxStock || disabled ? "disabled" : ""}>+</button>
+            </div>
+          </div>
+        `;
+      };
+
+      document.getElementById("orderModalItems").innerHTML =
+        renderRow(menus[0], 1, orderDraft.qty1, max1) +
+        renderRow(menus[1], 2, orderDraft.qty2, max2);
+
+      const totalQty = orderDraft.qty1 + orderDraft.qty2;
+      const totalPrice = (orderDraft.qty1 * menus[0].price) + (orderDraft.qty2 * menus[1].price);
+
+      document.getElementById("orderSummaryCount").textContent = `${totalQty} porsi dipilih`;
+      document.getElementById("orderSummaryTotal").textContent = `Rp ${formatRp(totalPrice)}`;
+      document.getElementById("btnSubmitOrder").disabled = totalQty <= 0;
+      document.getElementById("btnSubmitOrder").textContent = isPre
+        ? "💬 Konfirmasi Pre-Order Besok & Lanjut WA"
+        : "💬 Buat Pesanan & Lanjut ke WhatsApp";
+    }
+
+    function changeDraftQty(slot, delta) {
+      const menus = getActiveModalMenus();
+      const isPre = orderModalMode === "preorder";
+      if (slot === 1) {
+        const max = isPre ? 99 : Math.max(0, menus[0].stock);
+        orderDraft.qty1 = Math.min(max, Math.max(0, orderDraft.qty1 + delta));
+      } else {
+        const max = isPre ? 99 : Math.max(0, menus[1].stock);
+        orderDraft.qty2 = Math.min(max, Math.max(0, orderDraft.qty2 + delta));
+      }
+      renderOrderModalBody();
+    }
+
+    function submitOrder() {
+      const totalQty = orderDraft.qty1 + orderDraft.qty2;
+      if (totalQty <= 0) {
+        showToast("Pilih minimal 1 porsi menu dulu ya.");
+        return;
+      }
+
+      const now = new Date();
+      const timeStr = formatTimeDot(now);
+      const isPre = orderModalMode === "preorder";
+      const menus = getActiveModalMenus();
+      const customerName = document.getElementById("orderCustomerName").value.trim();
+      const note = document.getElementById("orderCustomerNote").value.trim();
+
+      if (!isPre) {
+        if (orderDraft.qty1 > menus[0].stock || orderDraft.qty2 > menus[1].stock) {
+          showToast("Jumlah pesanan melebihi sisa stok saat ini.");
+          renderOrderModalBody();
+          return;
+        }
+      }
+
+      const total = (orderDraft.qty1 * menus[0].price) + (orderDraft.qty2 * menus[1].price);
+
+      let seq = 1;
+      if (isPre) {
+        appState.preOrderSeq = (appState.preOrderSeq || 0) + 1;
+        seq = appState.preOrderSeq;
+      } else {
+        appState.orderSeq = (appState.orderSeq || 0) + 1;
+        seq = appState.orderSeq;
+      }
+
+      const orderObj = {
+        id: `${isPre ? "PRE" : "ORD"}-${Date.now()}-${seq}`,
+        seq,
+        time: timeStr,
+        createdAt: now.getTime(),
+        isPreOrder: isPre,
+        targetDayName: isPre ? DAY_NAMES[getTomorrowDate().getDay()] : DAY_NAMES[now.getDay()],
+        menu1Name: menus[0].name,
+        menu1Price: menus[0].price,
+        qty1: orderDraft.qty1,
+        menu2Name: menus[1].name,
+        menu2Price: menus[1].price,
+        qty2: orderDraft.qty2,
+        total,
+        customerName,
+        note,
+        paid: false,
+        stockDeducted: false,
+        pickedUp: false,
+        proofImage: ""
+      };
+
+      if (isPre) {
+        appState.preOrders.push(orderObj);
+      } else {
+        appState.orders.push(orderObj);
+      }
+      appState.myOrderIds.push(orderObj.id);
+      saveState();
+
+      closeModal("orderModal");
+      renderAll();
+      showOrderSuccessModal(orderObj);
+    }
+
+    function showOrderSuccessModal(order) {
+      const waUrl = buildCustomerWaUrl(order);
+      const itemsText = formatOrderItemsSummary(order);
+      const body = document.getElementById("orderSuccessBody");
+      body.innerHTML = `
+        <div style="text-align:center; padding:8px 0 14px;">
+          <div style="font-size:12px; color:var(--ink-muted); font-weight:700; text-transform:uppercase;">Nomor Antrian Pesanan</div>
+          <div style="font-size:24px; font-weight:800; color:var(--ink); margin:4px 0;">${escapeHtml(formatOrderNumberDisplay(order))}</div>
+          <div style="font-size:13px; color:var(--ink-secondary);">${escapeHtml(itemsText)}</div>
+          <div style="font-size:18px; font-weight:800; color:var(--gold); margin-top:6px;">Total: Rp ${formatRp(order.total)}</div>
+        </div>
+        <div class="bank-box" style="margin-bottom:14px;">
+          <div>
+            <small>Transfer Pembayaran ke</small>
+            <strong>SEABANK 901128596300</strong>
+            <div style="font-size:11.5px; color:var(--ink-muted);">a.n. Nur Atikah Lubis</div>
+          </div>
+          <button class="btn btn-sm btn-outline" onclick="copyText('901128596300', 'Nomor rekening disalin!')">Salin</button>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:9px;">
+          <a class="btn btn-wa" href="${waUrl}" target="_blank" rel="noopener noreferrer">💬 Lanjut ke WhatsApp</a>
+          <button class="btn btn-gold" onclick="closeModal('orderSuccessModal'); openPayModal('${order.id}');">💳 Saya Sudah Bayar / Upload Bukti</button>
+          <button class="btn btn-outline" onclick="closeModal('orderSuccessModal'); switchTab('pesanan');">Lihat di Pesanan Saya</button>
+        </div>
+      `;
+      openModal("orderSuccessModal");
+    }
+
+    /* ============================================================
+       PAYMENT CONFIRMATION & STOCK DEDUCTION
+       ============================================================ */
+    function findOrderById(orderId) {
+      let found = appState.orders.find(o => o.id === orderId);
+      if (found) return found;
+      return appState.preOrders.find(o => o.id === orderId) || null;
+    }
+
+    function openPayModal(orderId) {
+      const order = findOrderById(orderId);
+      if (!order) return;
+      if (order.paid) {
+        showToast("Pesanan ini sudah lunas.");
+        return;
+      }
+
+      activePayOrderId = orderId;
+      pendingProofDataUrl = "";
+      document.getElementById("payProofInput").value = "";
+      document.getElementById("payProofPreviewWrap").style.display = "none";
+
+      document.getElementById("payModalInfo").innerHTML = `
+        <div style="background:var(--surface-soft); border:1px solid var(--border); border-radius:12px; padding:11px 12px;">
+          <div style="font-weight:800; font-size:14px;">No. ${escapeHtml(formatOrderNumberDisplay(order))}</div>
+          <div style="font-size:12.5px; color:var(--ink-secondary); margin:3px 0;">${escapeHtml(formatOrderItemsSummary(order))}</div>
+          <div style="font-weight:800; color:var(--gold); font-size:15px;">Total: Rp ${formatRp(order.total)}</div>
+          <div style="font-size:11.5px; color:var(--ink-muted); margin-top:4px;">Rekening: ${STORE_CONFIG.rekening}</div>
+        </div>
+      `;
+      openModal("payModal");
+    }
+
+    function handleProofFileChange(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      compressImageFile(file, 480, 0.72, dataUrl => {
+        pendingProofDataUrl = dataUrl;
+        document.getElementById("payProofPreviewImg").src = dataUrl;
+        document.getElementById("payProofPreviewWrap").style.display = "block";
+      });
+    }
+
+    function markOrderPaid(order, proofImageUrl) {
+      if (!order || order.paid) return false;
+      order.paid = true;
+      order.paidAt = Date.now();
+      if (proofImageUrl) order.proofImage = proofImageUrl;
+
+      // Deduct stock ONLY for today's menu orders (and guard against double deduction)
+      if (!order.isPreOrder && !order.stockDeducted) {
+        appState.todayMenus[0].stock = Math.max(0, appState.todayMenus[0].stock - (order.qty1 || 0));
+        appState.todayMenus[1].stock = Math.max(0, appState.todayMenus[1].stock - (order.qty2 || 0));
+        order.stockDeducted = true;
+      }
+      saveState();
+      return true;
+    }
+
+    function confirmPaymentSuccess() {
+      const order = findOrderById(activePayOrderId);
+      if (!order) return;
+      markOrderPaid(order, pendingProofDataUrl);
+      closeModal("payModal");
+      renderAll();
+      showToast("✅ PEMBAYARAN BERHASIL! Pesanan sedang disiapkan.");
+    }
+
+    /* ============================================================
+       PIN AUTHENTICATION & ADMIN SECURITY
+       ============================================================ */
+    function openPinModal() {
+      pinBuffer = "";
+      updatePinUI();
+      document.getElementById("pinErrorMsg").textContent = "";
+      document.getElementById("pinHiddenInput").value = "";
+      openModal("pinModal");
+    }
+
+    function updatePinUI() {
+      const dots = document.querySelectorAll("#pinDots .pin-dot");
+      dots.forEach((dot, i) => {
+        dot.classList.toggle("filled", i < pinBuffer.length);
+      });
+    }
+
+    function pinPress(digit) {
+      if (pinBuffer.length >= 4) return;
+      pinBuffer += digit;
+      document.getElementById("pinHiddenInput").value = pinBuffer;
+      document.getElementById("pinErrorMsg").textContent = "";
+      updatePinUI();
+      if (pinBuffer.length === 4) {
+        setTimeout(verifyPin, 120);
+      }
+    }
+
+    function pinBackspace() {
+      pinBuffer = pinBuffer.slice(0, -1);
+      document.getElementById("pinHiddenInput").value = pinBuffer;
+      updatePinUI();
+    }
+
+    function pinClear() {
+      pinBuffer = "";
+      document.getElementById("pinHiddenInput").value = "";
+      document.getElementById("pinErrorMsg").textContent = "";
+      updatePinUI();
+    }
+
+    function handlePinTyping(val) {
+      const cleaned = val.replace(/\D/g, "").slice(0, 4);
+      pinBuffer = cleaned;
+      document.getElementById("pinHiddenInput").value = cleaned;
+      document.getElementById("pinErrorMsg").textContent = "";
+      updatePinUI();
+      if (cleaned.length === 4) {
+        setTimeout(verifyPin, 120);
+      }
+    }
+
+    function verifyPin() {
+      if (pinBuffer === appState.pin) {
+        isAdminUnlocked = true;
+        closeModal("pinModal");
+        renderHeader();
+        switchTab("admin");
+        showToast("Admin terbuka. Selamat bekerja!");
+      } else {
+        const dotsWrap = document.getElementById("pinDots");
+        dotsWrap.classList.remove("shake");
+        void dotsWrap.offsetWidth;
+        dotsWrap.classList.add("shake");
+        document.getElementById("pinErrorMsg").textContent = "PIN Salah, Coba Lagi";
+        pinBuffer = "";
+        document.getElementById("pinHiddenInput").value = "";
+        updatePinUI();
+      }
+    }
+
+    function logoutAdmin() {
+      isAdminUnlocked = false;
+      document.getElementById("adminContentRoot").innerHTML = "";
+      renderHeader();
+      switchTab("menu");
+      showToast("Rekap Privat dikunci kembali.");
+    }
+
+    function openChangePinModal() {
+      document.getElementById("oldPinInput").value = "";
+      document.getElementById("newPinInput").value = "";
+      document.getElementById("confirmPinInput").value = "";
+      document.getElementById("changePinError").textContent = "";
+      openModal("changePinModal");
+    }
+
+    function saveNewPin() {
+      const oldPin = document.getElementById("oldPinInput").value.trim();
+      const newPin = document.getElementById("newPinInput").value.trim();
+      const confPin = document.getElementById("confirmPinInput").value.trim();
+      const errEl = document.getElementById("changePinError");
+
+      if (oldPin !== appState.pin) {
+        errEl.textContent = "PIN lama salah.";
+        return;
+      }
+      if (!/^\d{4}$/.test(newPin)) {
+        errEl.textContent = "PIN baru harus tepat 4 angka.";
+        return;
+      }
+      if (newPin !== confPin) {
+        errEl.textContent = "Konfirmasi PIN baru tidak cocok.";
+        return;
+      }
+
+      appState.pin = newPin;
+      saveState();
+      closeModal("changePinModal");
+      showToast("PIN Admin berhasil diganti!");
+    }
+
+    /* ============================================================
+       RENDERING: PAGE 4 - ADMIN PRIVAT (REKAP + 2 MENIT + TEMPLATE WA)
+       ============================================================ */
+    function setAdminSubTab(sub) {
+      adminSubTab = sub;
+      renderAdminPage();
+    }
+
+    function renderAdminPage() {
+      const root = document.getElementById("adminContentRoot");
+      if (!isAdminUnlocked) {
+        root.innerHTML = "";
+        return;
+      }
+
+      const today = getTodayDate();
+      const m1 = appState.todayMenus[0];
+      const m2 = appState.todayMenus[1];
+
+      // Low Stock Warnings (<= 5 and > 0)
+      const lowStockBanners = [m1, m2].map((m, idx) => {
+        const key = idx === 0 ? "m1" : "m2";
+        if (m.stock <= 0 || m.stock > 5) return "";
+        if (dismissedLowStockMap[key] === m.stock) return "";
+        const storyText = `Buruan kak! ${m.name} tinggal ${m.stock} porsi lagi! Siapa cepat dia dapat. Order di web ${STORE_CONFIG.name} ya!`;
+        return `
+          <div class="low-stock-alert">
+            <h4>⚠️ STOK MENIPIS! Stok ${escapeHtml(m.name)} tinggal ${m.stock} porsi lagi! Mau tutup order lebih awal?</h4>
+            <div class="low-stock-btns">
+              <button class="btn btn-sm btn-danger-solid" onclick="closeMenuEarly(${idx})">Tutup Order Menu Ini Sekarang</button>
+              <button class="btn btn-sm btn-outline" onclick="dismissLowStock('${key}', ${m.stock})">Biarkan Saja</button>
+            </div>
+            <div class="low-stock-story">
+              <div style="font-weight:700; margin-bottom:4px;">📲 Template WA Story Stok Menipis:</div>
+              <div style="margin-bottom:6px;">"${escapeHtml(storyText)}"</div>
+              <button class="btn btn-sm btn-outline" onclick="copyLowStockStory(${idx})">📋 Copy Template Story</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      const topBarHtml = `
+        <div class="admin-topbar">
+          <div>
+            <h2>🔐 Rekap Privat Penjual</h2>
+            <small>${formatIndonesianDate(today)}</small>
+          </div>
+          <button class="btn btn-sm btn-danger" onclick="logoutAdmin()">Tutup Rekap / Logout</button>
+        </div>
+
+        ${lowStockBanners}
+
+        <div class="holiday-toggle-card ${appState.holidayMode ? "is-on" : ""}">
+          <div>
+            <strong style="font-size:13px; display:block;">MODE LIBUR HARI INI</strong>
+            <span style="font-size:11.5px; color:var(--ink-muted);">
+              ${appState.holidayMode ? "Aktif — Semua order & Pre-Order dinonaktifkan" : "Nonaktif — Toko berjalan normal"}
+            </span>
+          </div>
+          <button class="holiday-toggle-btn ${appState.holidayMode ? "on" : "off"}" onclick="toggleHolidayMode()">
+            MODE LIBUR: ${appState.holidayMode ? "ON" : "OFF"}
+          </button>
+        </div>
+
+        <div class="admin-tabs">
+          <button class="admin-tab-btn ${adminSubTab === "rekap" ? "active" : ""}" onclick="setAdminSubTab('rekap')">📊 Rekap</button>
+          <button class="admin-tab-btn ${adminSubTab === "editor" ? "active" : ""}" onclick="setAdminSubTab('editor')">⚡ Admin 2 Menit</button>
+          <button class="admin-tab-btn ${adminSubTab === "templates" ? "active" : ""}" onclick="setAdminSubTab('templates')">💬 Template WA</button>
+        </div>
+      `;
+
+      let subHtml = "";
+      if (adminSubTab === "rekap") {
+        subHtml = buildAdminRecapHtml();
+      } else if (adminSubTab === "editor") {
+        subHtml = buildAdminEditorHtml();
+      } else {
+        subHtml = buildAdminTemplatesHtml();
+      }
+
+      root.innerHTML = topBarHtml + subHtml;
+    }
+
+    function buildAdminRecapHtml() {
+      const m1 = appState.todayMenus[0];
+      const m2 = appState.todayMenus[1];
+      const orders = appState.orders;
+      const paidOrders = orders.filter(o => o.paid);
+      const unpaidOrders = orders.filter(o => !o.paid);
+      const unpickedOrders = orders.filter(o => !o.pickedUp);
+
+      // Menu 1 & Menu 2 stats (based on paid orders; also display total ordered if pending exists)
+      const m1Sold = paidOrders.reduce((s, o) => s + (o.qty1 || 0), 0);
+      const m1Omset = paidOrders.reduce((s, o) => s + ((o.qty1 || 0) * (o.menu1Price || m1.price)), 0);
+      const m2Sold = paidOrders.reduce((s, o) => s + (o.qty2 || 0), 0);
+      const m2Omset = paidOrders.reduce((s, o) => s + ((o.qty2 || 0) * (o.menu2Price || m2.price)), 0);
+      const totalOmsetPaid = m1Omset + m2Omset;
+      const totalOmsetAll = orders.reduce((s, o) => s + (o.total || 0), 0);
+
+      // Pre-Order Besok stats
+      const preOrders = appState.preOrders;
+      const preTotalPortions = preOrders.reduce((s, o) => s + (o.qty1 || 0) + (o.qty2 || 0), 0);
+      const preEstOmset = preOrders.reduce((s, o) => s + (o.total || 0), 0);
+      const tm = getTomorrowMenus();
+
+      const unpickedListHtml = unpickedOrders.length === 0
+        ? `<div style="font-size:12.5px; color:var(--ink-muted); padding:6px 0;">Semua pesanan sudah diambil atau belum ada pesanan masuk.</div>`
+        : unpickedOrders.map(o => `
+            <div class="admin-order-row">
+              <div class="admin-order-top">
+                <strong style="font-size:13.5px;">No. #${o.seq} - ${o.time}${o.customerName ? ` (${escapeHtml(o.customerName)})` : ""}</strong>
+                <span class="status-badge ${o.paid ? "status-paid" : "status-pending"}" style="padding:3px 8px; font-size:10.5px;">
+                  ${o.paid ? "✅ Lunas" : "⏳ Belum Bayar"}
+                </span>
+              </div>
+              <div style="font-size:12.5px; color:var(--ink-secondary);">${escapeHtml(formatOrderItemsSummary(o))} — <strong>Rp ${formatRp(o.total)}</strong></div>
+              ${o.note ? `<div style="font-size:11px; color:var(--ink-muted);">Catatan: ${escapeHtml(o.note)}</div>` : ""}
+              <div class="admin-order-actions">
+                ${!o.paid ? `<button class="btn btn-sm btn-gold" onclick="adminVerifyPaid('${o.id}')">✅ Tandai Lunas</button>` : ""}
+                <button class="btn btn-sm btn-primary" onclick="adminTogglePicked('${o.id}')">📦 Sudah Diambil</button>
+                <button class="btn btn-sm btn-outline" onclick="copyOrderWa('${o.id}', '${o.paid ? "ambil" : "masuk"}')">📋 ${o.paid ? "WA Pengingat" : "WA Tagih"}</button>
+              </div>
+            </div>
+          `).join("");
+
+      const allTodayOrdersHtml = orders.length === 0
+        ? `<div style="font-size:12.5px; color:var(--ink-muted); padding:6px 0;">Belum ada pesanan hari ini.</div>`
+        : orders.slice().reverse().map(o => `
+            <div class="admin-order-row">
+              <div class="admin-order-top">
+                <strong style="font-size:13px;">No. #${o.seq} - ${o.time}${o.customerName ? ` • ${escapeHtml(o.customerName)}` : ""}</strong>
+                <div>
+                  <span class="status-badge ${o.paid ? "status-paid" : "status-pending"}" style="padding:2px 7px; font-size:10px;">
+                    ${o.paid ? "Lunas" : "Belum Bayar"}
+                  </span>
+                  ${o.pickedUp ? `<span class="status-badge status-picked" style="padding:2px 7px; font-size:10px; margin-left:4px;">Diambil</span>` : ""}
+                </div>
+              </div>
+              <div style="font-size:12px; color:var(--ink-secondary);">${escapeHtml(formatOrderItemsSummary(o))} • <strong>Rp ${formatRp(o.total)}</strong></div>
+              <div class="admin-order-actions">
+                ${!o.paid ? `<button class="btn btn-sm btn-gold" onclick="adminVerifyPaid('${o.id}')">Tandai Bayar</button>` : ""}
+                <button class="btn btn-sm btn-outline" onclick="adminTogglePicked('${o.id}')">${o.pickedUp ? "Batal Diambil" : "Tandai Diambil"}</button>
+                <button class="btn btn-sm btn-outline" onclick="copyOrderWa('${o.id}', 'lunas')">WA Lunas</button>
+              </div>
+            </div>
+          `).join("");
+
+      const preOrderListHtml = preOrders.length === 0
+        ? `<div style="font-size:12.5px; color:var(--ink-muted); padding:6px 0;">Belum ada Pre-Order untuk besok (${escapeHtml(tm[0].name)} &amp; ${escapeHtml(tm[1].name)}).</div>`
+        : preOrders.map(o => `
+            <div class="admin-order-row">
+              <div class="admin-order-top">
+                <strong style="font-size:13px;">No. #${o.seq} - ${o.time} (Pre-Order Besok)</strong>
+                <span class="status-badge ${o.paid ? "status-paid" : "status-pending"}" style="padding:2px 7px; font-size:10px;">
+                  ${o.paid ? "Lunas" : "Belum Bayar"}
+                </span>
+              </div>
+              <div style="font-size:12.5px; color:var(--ink-secondary);">${escapeHtml(formatOrderItemsSummary(o))} — <strong>Rp ${formatRp(o.total)}</strong>${o.customerName ? ` • ${escapeHtml(o.customerName)}` : ""}</div>
+              <div class="admin-order-actions">
+                ${!o.paid ? `<button class="btn btn-sm btn-gold" onclick="adminVerifyPaid('${o.id}')">✅ Tandai Lunas</button>` : ""}
+                <button class="btn btn-sm btn-outline" onclick="copyOrderWa('${o.id}', 'preorder')">📋 Copy WA Pre-Order</button>
+              </div>
+            </div>
+          `).join("");
+
+      return `
+        <div class="admin-panel" style="background:var(--gold-soft); border-color:var(--gold-border);">
+          <div style="font-size:11.5px; font-weight:700; color:#7c5812; text-transform:uppercase;">2 Menu Hari Ini</div>
+          <div style="font-size:13.5px; font-weight:800; margin-top:3px;">1. ${escapeHtml(m1.name)} &nbsp;•&nbsp; 2. ${escapeHtml(m2.name)}</div>
+        </div>
+
+        <div class="stat-grid-2">
+          <div class="stat-card">
+            <div class="stat-label">Menu 1</div>
+            <div style="font-size:13px; font-weight:800; margin-bottom:6px; line-height:1.25;">${escapeHtml(m1.name)}</div>
+            <div class="stat-value">Rp ${formatRp(m1Omset)}</div>
+            <div class="stat-sub">Laku <strong>${m1Sold}</strong> porsi • Sisa <strong>${m1.stock}</strong></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Menu 2</div>
+            <div style="font-size:13px; font-weight:800; margin-bottom:6px; line-height:1.25;">${escapeHtml(m2.name)}</div>
+            <div class="stat-value">Rp ${formatRp(m2Omset)}</div>
+            <div class="stat-sub">Laku <strong>${m2Sold}</strong> porsi • Sisa <strong>${m2.stock}</strong></div>
+          </div>
+        </div>
+
+        <div class="stat-card dark" style="margin-bottom:12px;">
+          <div class="stat-label">Total Omset Gabungan Hari Ini (Lunas)</div>
+          <div class="stat-value" style="font-size:24px;">Rp ${formatRp(totalOmsetPaid)}</div>
+          <div class="stat-sub">
+            Total Pesanan: <strong>${orders.length}</strong> &nbsp;|&nbsp;
+            Sudah Bayar: <strong>${paidOrders.length}</strong> &nbsp;|&nbsp;
+            Belum Bayar: <strong>${unpaidOrders.length}</strong>
+            ${totalOmsetAll > totalOmsetPaid ? `<br/>Total termasuk belum bayar: Rp ${formatRp(totalOmsetAll)}` : ""}
+          </div>
+        </div>
+
+        <div class="admin-panel">
+          <h3>📦 Yang Belum Diambil <span class="stock-pill">${unpickedOrders.length} pesanan</span></h3>
+          ${unpickedListHtml}
+        </div>
+
+        <div class="admin-panel">
+          <h3>🧾 Semua Pesanan Hari Ini <span class="stock-pill">${orders.length}</span></h3>
+          ${allTodayOrdersHtml}
+        </div>
+
+        <div class="admin-panel" style="border-color: var(--preorder-border);">
+          <h3>✨ Pre-Order Besok <span class="status-badge status-paid" style="padding:3px 8px; font-size:11px;">${preTotalPortions} porsi</span></h3>
+          <div style="font-size:12.5px; color:var(--ink-secondary); margin-bottom:10px; padding-bottom:8px; border-bottom:1px dashed var(--border);">
+            Total Pre-Order Besok: <strong>${preTotalPortions} porsi</strong> (${preOrders.length} pesanan)<br/>
+            Estimasi Omset Besok: <strong style="color:var(--green);">Rp ${formatRp(preEstOmset)}</strong>
+          </div>
+          ${preOrderListHtml}
+        </div>
+
+        <div class="admin-panel">
+          <h3>⚙️ Pengaturan Keamanan & Harian</h3>
+          <div class="form-row-2" style="margin-bottom:10px;">
+            <button class="btn btn-outline" onclick="openChangePinModal()">🔑 Ganti PIN</button>
+            <button class="btn btn-danger" onclick="confirmDailyReset()">🗑️ Reset Harian</button>
+          </div>
+          <button class="btn btn-primary" onclick="logoutAdmin()">🔒 Tutup Rekap / Logout</button>
+        </div>
+      `;
+    }
+
+    function buildAdminEditorHtml() {
+      const m1 = appState.todayMenus[0];
+      const m2 = appState.todayMenus[1];
+      editorImages.m1 = m1.image || "";
+      editorImages.m2 = m2.image || "";
+
+      return `
+        <div class="admin-panel">
+          <h3>⚡ Admin 2 Menit — Atur Menu Hari Ini</h3>
+          <p style="font-size:12px; color:var(--ink-muted); margin:0 0 12px;">
+            Ubah foto, harga, stok awal, jam Close Order, atau Mode Libur lalu klik <strong>Publish Menu Hari Ini</strong>. Menu kemarin otomatis hilang.
+          </p>
+
+          <div class="form-group">
+            <label class="form-label" for="editCloseTime">Jam Close Order (WIB)</label>
+            <input id="editCloseTime" class="form-input" type="time" value="${escapeHtml(appState.closeOrderTime)}" />
+            <div class="pill-row">
+              <button class="preset-chip" type="button" onclick="setClosePreset('11:30')">11.30</button>
+              <button class="preset-chip" type="button" onclick="setClosePreset('12:00')">12.00 (Default)</button>
+              <button class="preset-chip" type="button" onclick="setClosePreset('13:00')">13.00</button>
+              <button class="preset-chip" type="button" onclick="setClosePreset('23:59')">23.59 (Test Buka)</button>
+            </div>
+          </div>
+
+          <div class="divider"></div>
+
+          <h4 style="margin:0 0 8px; font-size:13.5px; color:var(--gold);">🍱 Menu 1</h4>
+          <img id="editImgPreview1" class="img-edit-preview" src="${escapeHtml(m1.image || getDishFallbackSvg(m1.name))}" data-dish="${escapeHtml(m1.name)}" alt="Preview Menu 1"
+            onerror="this.onerror=null;this.src=getDishFallbackSvg(this.dataset.dish)" />
+          <div class="form-group">
+            <label class="form-label" for="editName1">Nama Menu 1</label>
+            <input id="editName1" class="form-input" type="text" value="${escapeHtml(m1.name)}" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="editDesc1">Deskripsi Menu 1</label>
+            <input id="editDesc1" class="form-input" type="text" value="${escapeHtml(m1.desc)}" />
+          </div>
+          <div class="form-row-2">
+            <div class="form-group">
+              <label class="form-label" for="editPrice1">Harga (Rp)</label>
+              <input id="editPrice1" class="form-input" type="number" min="1000" step="500" value="${m1.price}" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="editStock1">Stok Awal</label>
+              <input id="editStock1" class="form-input" type="number" min="0" max="500" value="${m1.stock}" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="editImgUrl1">URL Foto Menu 1 (atau Upload dari HP)</label>
+            <input id="editImgUrl1" class="form-input" type="url" value="${m1.image && m1.image.startsWith('http') ? escapeHtml(m1.image) : ''}" placeholder="https://images.unsplash.com/..." oninput="previewEditorUrl(1, this.value)" />
+            <input type="file" accept="image/*" class="form-input" style="margin-top:6px; padding:7px;" onchange="handleEditorImageUpload(1, event)" />
+          </div>
+
+          <div class="divider"></div>
+
+          <h4 style="margin:0 0 8px; font-size:13.5px; color:var(--gold);">🍱 Menu 2</h4>
+          <img id="editImgPreview2" class="img-edit-preview" src="${escapeHtml(m2.image || getDishFallbackSvg(m2.name))}" data-dish="${escapeHtml(m2.name)}" alt="Preview Menu 2"
+            onerror="this.onerror=null;this.src=getDishFallbackSvg(this.dataset.dish)" />
+          <div class="form-group">
+            <label class="form-label" for="editName2">Nama Menu 2</label>
+            <input id="editName2" class="form-input" type="text" value="${escapeHtml(m2.name)}" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="editDesc2">Deskripsi Menu 2</label>
+            <input id="editDesc2" class="form-input" type="text" value="${escapeHtml(m2.desc)}" />
+          </div>
+          <div class="form-row-2">
+            <div class="form-group">
+              <label class="form-label" for="editPrice2">Harga (Rp)</label>
+              <input id="editPrice2" class="form-input" type="number" min="1000" step="500" value="${m2.price}" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="editStock2">Stok Awal</label>
+              <input id="editStock2" class="form-input" type="number" min="0" max="500" value="${m2.stock}" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="editImgUrl2">URL Foto Menu 2 (atau Upload dari HP)</label>
+            <input id="editImgUrl2" class="form-input" type="url" value="${m2.image && m2.image.startsWith('http') ? escapeHtml(m2.image) : ''}" placeholder="https://images.unsplash.com/..." oninput="previewEditorUrl(2, this.value)" />
+            <input type="file" accept="image/*" class="form-input" style="margin-top:6px; padding:7px;" onchange="handleEditorImageUpload(2, event)" />
+          </div>
+
+          <button class="btn btn-gold" style="padding:13px; font-size:14px; margin-top:6px;" onclick="publishTodayMenus()">
+            🚀 Publish Menu Hari Ini
+          </button>
+          <button class="btn btn-outline" style="margin-top:8px;" onclick="restoreDefaultTodayMenus()">
+            ↺ Kembalikan Menu Default Hari Ini
+          </button>
+        </div>
+      `;
+    }
+
+    function buildAdminTemplatesHtml() {
+      const orders = appState.orders;
+      let sampleOrder = orders.find(o => o.id === selectedTemplateOrderId);
+      if (!sampleOrder && orders.length > 0) {
+        sampleOrder = orders[orders.length - 1];
+        selectedTemplateOrderId = sampleOrder.id;
+      }
+
+      const selectorHtml = orders.length > 0
+        ? `
+          <div class="form-group" style="margin-bottom:12px;">
+            <label class="form-label" for="templateOrderSelect">Isi Otomatis dari Pesanan Masuk:</label>
+            <select id="templateOrderSelect" class="form-input" onchange="onSelectTemplateOrder(this.value)">
+              ${orders.slice().reverse().map(o => `
+                <option value="${o.id}" ${sampleOrder && sampleOrder.id === o.id ? "selected" : ""}>
+                  No. #${o.seq} - ${o.time} (${escapeHtml(formatOrderItemsSummary(o))} • Rp ${formatRp(o.total)})
+                </option>
+              `).join("")}
+            </select>
+          </div>
+        `
+        : `<div class="helper-text" style="margin-bottom:12px;">Belum ada pesanan masuk hari ini — template diisi contoh otomatis dengan menu hari ini & besok.</div>`;
+
+      const templates = getSellerTemplates(sampleOrder);
+      const cardsHtml = templates.map(tpl => {
+        const switchHtml = tpl.hasMenuSwitch ? `
+          <div style="display:flex; gap:6px; margin-bottom:8px;">
+            <button class="preset-chip" style="${selectedSoldOutSlot === 'm1' ? 'background:var(--ink); color:#fff; border-color:var(--ink);' : ''}" onclick="setSoldOutTemplateSlot('m1')">Habis: ${escapeHtml(appState.todayMenus[0].name)}</button>
+            <button class="preset-chip" style="${selectedSoldOutSlot === 'm2' ? 'background:var(--ink); color:#fff; border-color:var(--ink);' : ''}" onclick="setSoldOutTemplateSlot('m2')">Habis: ${escapeHtml(appState.todayMenus[1].name)}</button>
+          </div>
+        ` : "";
+
+        return `
+          <div class="wa-template-card">
+            <div class="wa-template-head">
+              <strong>${escapeHtml(tpl.title)}</strong>
+              <button class="btn btn-sm btn-primary" onclick="copyTemplateById('${tpl.id}')">📋 Copy</button>
+            </div>
+            ${switchHtml}
+            <div class="wa-template-text" id="tpl-text-${tpl.id}">${escapeHtml(tpl.text)}</div>
+          </div>
+        `;
+      }).join("");
+
+      return `
+        <div class="admin-panel" style="padding-bottom:6px;">
+          <h3>💬 Template WA Siap Copy</h3>
+          ${selectorHtml}
+        </div>
+        ${cardsHtml}
+      `;
+    }
+
+    /* ============================================================
+       ADMIN ACTIONS
+       ============================================================ */
+    function toggleHolidayMode() {
+      appState.holidayMode = !appState.holidayMode;
+      saveState();
+      renderAll();
+      showToast(appState.holidayMode ? "MODE LIBUR HARI INI: ON" : "MODE LIBUR HARI INI: OFF (Toko buka normal)");
+    }
+
+    function closeMenuEarly(menuIdx) {
+      const m = appState.todayMenus[menuIdx];
+      m.stock = 0;
+      saveState();
+      renderAll();
+      showToast(`${m.name} sekarang berstatus SOLD OUT.`);
+    }
+
+    function dismissLowStock(key, currentStock) {
+      dismissedLowStockMap[key] = currentStock;
+      renderAdminPage();
+    }
+
+    function copyLowStockStory(menuIdx) {
+      const m = appState.todayMenus[menuIdx];
+      if (!m) return;
+      const storyText = `Buruan kak! ${m.name} tinggal ${m.stock} porsi lagi! Siapa cepat dia dapat. Order di web ${STORE_CONFIG.name} ya!`;
+      copyText(storyText, "Template Story WA disalin!");
+    }
+
+    function adminVerifyPaid(orderId) {
+      const order = findOrderById(orderId);
+      if (!order) return;
+      markOrderPaid(order, "");
+      renderAll();
+      showToast(`Pesanan #${order.seq} ditandai LUNAS.`);
+    }
+
+    function adminTogglePicked(orderId) {
+      const order = findOrderById(orderId);
+      if (!order) return;
+      order.pickedUp = !order.pickedUp;
+      saveState();
+      renderAll();
+      showToast(order.pickedUp ? `Pesanan #${order.seq} ditandai sudah diambil.` : `Status diambil #${order.seq} dibatalkan.`);
+    }
+
+    function copyOrderWa(orderId, type) {
+      const order = findOrderById(orderId);
+      if (!order) return;
+      const text = getOrderSpecificTemplate(order, type);
+      copyText(text, "Template WA pesanan berhasil disalin!");
+    }
+
+    function onSelectTemplateOrder(orderId) {
+      selectedTemplateOrderId = orderId;
+      renderAdminPage();
+    }
+
+    function setSoldOutTemplateSlot(slot) {
+      selectedSoldOutSlot = slot;
+      renderAdminPage();
+    }
+
+    function copyTemplateById(id) {
+      const el = document.getElementById(`tpl-text-${id}`);
+      if (!el) return;
+      copyText(el.textContent, "Template WA berhasil disalin!");
+    }
+
+    function setClosePreset(hhmm) {
+      const input = document.getElementById("editCloseTime");
+      if (input) input.value = hhmm;
+    }
+
+    function previewEditorUrl(slot, url) {
+      const key = slot === 1 ? "m1" : "m2";
+      editorImages[key] = url.trim();
+      const img = document.getElementById(`editImgPreview${slot}`);
+      if (img && url.trim()) img.src = url.trim();
+    }
+
+    function handleEditorImageUpload(slot, event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      compressImageFile(file, 640, 0.78, dataUrl => {
+        const key = slot === 1 ? "m1" : "m2";
+        editorImages[key] = dataUrl;
+        const img = document.getElementById(`editImgPreview${slot}`);
+        if (img) img.src = dataUrl;
+        const urlInput = document.getElementById(`editImgUrl${slot}`);
+        if (urlInput) urlInput.value = "";
+        showToast(`Foto Menu ${slot} siap dipublish!`);
+      });
+    }
+
+    function publishTodayMenus() {
+      const closeTime = document.getElementById("editCloseTime").value || "12:00";
+      const name1 = document.getElementById("editName1").value.trim() || appState.todayMenus[0].name;
+      const desc1 = document.getElementById("editDesc1").value.trim() || appState.todayMenus[0].desc;
+      const price1 = Math.max(0, parseInt(document.getElementById("editPrice1").value, 10) || appState.todayMenus[0].price);
+      const stock1 = Math.max(0, parseInt(document.getElementById("editStock1").value, 10));
+
+      const name2 = document.getElementById("editName2").value.trim() || appState.todayMenus[1].name;
+      const desc2 = document.getElementById("editDesc2").value.trim() || appState.todayMenus[1].desc;
+      const price2 = Math.max(0, parseInt(document.getElementById("editPrice2").value, 10) || appState.todayMenus[1].price);
+      const stock2 = Math.max(0, parseInt(document.getElementById("editStock2").value, 10));
+
+      const url1 = document.getElementById("editImgUrl1").value.trim();
+      const url2 = document.getElementById("editImgUrl2").value.trim();
+
+      appState.closeOrderTime = closeTime;
+      appState.activeDate = getDateKey(getTodayDate());
+
+      appState.todayMenus[0] = {
+        ...appState.todayMenus[0],
+        name: name1,
+        desc: desc1,
+        price: price1,
+        initialStock: isNaN(stock1) ? appState.todayMenus[0].initialStock : stock1,
+        stock: isNaN(stock1) ? appState.todayMenus[0].stock : stock1,
+        image: url1 || editorImages.m1 || appState.todayMenus[0].image
+      };
+
+      appState.todayMenus[1] = {
+        ...appState.todayMenus[1],
+        name: name2,
+        desc: desc2,
+        price: price2,
+        initialStock: isNaN(stock2) ? appState.todayMenus[1].initialStock : stock2,
+        stock: isNaN(stock2) ? appState.todayMenus[1].stock : stock2,
+        image: url2 || editorImages.m2 || appState.todayMenus[1].image
+      };
+
+      dismissedLowStockMap = {};
+      saveState();
+      renderAll();
+      showToast("🚀 Menu Hari Ini berhasil dipublish!");
+    }
+
+    function restoreDefaultTodayMenus() {
+      openConfirmModal(
+        "Kembalikan Menu Default?",
+        "Menu 1 & Menu 2 hari ini akan dikembalikan ke jadwal default hari ini beserta stok awalnya.",
+        () => {
+          appState.todayMenus = cloneDefaultDayMenus(getTodayDate().getDay());
+          appState.closeOrderTime = STORE_CONFIG.defaultCloseOrder;
+          dismissedLowStockMap = {};
+          saveState();
+          renderAll();
+          showToast("Menu default hari ini dikembalikan.");
+        }
+      );
+    }
+
+    function confirmDailyReset() {
+      openConfirmModal(
+        "Yakin reset?",
+        "Yakin reset? Semua pesanan hari ini akan dihapus, nomor antrian kembali ke #1, dan stok menu hari ini dikembalikan ke stok awal.",
+        () => {
+          const todayIds = new Set(appState.orders.map(o => o.id));
+          appState.orders = [];
+          appState.orderSeq = 0;
+          appState.myOrderIds = appState.myOrderIds.filter(id => !todayIds.has(id));
+          appState.todayMenus.forEach(m => {
+            m.stock = m.initialStock;
+          });
+          dismissedLowStockMap = {};
+          saveState();
+          renderAll();
+          showToast("Reset harian berhasil! Siap terima pesanan baru.");
+        }
+      );
+    }
+
+    /* ============================================================
+       MODAL, IMAGE COMPRESSION, CLIPBOARD & TOAST HELPERS
+       ============================================================ */
+    function openModal(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.add("open");
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.remove("open");
+    }
+
+    function openConfirmModal(title, message, onOk) {
+      document.getElementById("confirmModalTitle").textContent = title;
+      document.getElementById("confirmModalMessage").textContent = message;
+      pendingConfirmCallback = onOk;
+      openModal("confirmModal");
+    }
+
+    function executeConfirmAction() {
+      closeModal("confirmModal");
+      if (typeof pendingConfirmCallback === "function") {
+        const cb = pendingConfirmCallback;
+        pendingConfirmCallback = null;
+        cb();
+      }
+    }
+
+    function compressImageFile(file, maxWidth, quality, callback) {
+      const reader = new FileReader();
+      reader.onload = e => {
+        const img = new Image();
+        img.onload = () => {
+          const ratio = Math.min(1, maxWidth / img.width);
+          const canvas = document.createElement("canvas");
+          canvas.width = Math.round(img.width * ratio);
+          canvas.height = Math.round(img.height * ratio);
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          try {
+            callback(canvas.toDataURL("image/jpeg", quality));
+          } catch (err) {
+            callback(e.target.result);
+          }
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function copyText(text, successMsg) {
+      const done = () => showToast(successMsg || "Berhasil disalin!");
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+      } else {
+        fallbackCopy(text, done);
+      }
+    }
+
+    function fallbackCopy(text, onDone) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      try {
+        document.execCommand("copy");
+      } catch (e) {}
+      document.body.removeChild(ta);
+      if (onDone) onDone();
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.remove("show");
+      }, 2600);
+    }
+
+    // Close modal when clicking backdrop
+    document.querySelectorAll(".modal-backdrop").forEach(backdrop => {
+      backdrop.addEventListener("click", e => {
+        if (e.target === backdrop) {
+          backdrop.classList.remove("open");
+        }
+      });
+    });
+
+    // Keyboard support for modals and PIN keypad
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") {
+        document.querySelectorAll(".modal-backdrop.open").forEach(m => m.classList.remove("open"));
+        return;
+      }
+      const pinModal = document.getElementById("pinModal");
+      if (pinModal && pinModal.classList.contains("open") && document.activeElement !== document.getElementById("pinHiddenInput")) {
+        if (/^\d$/.test(e.key)) {
+          e.preventDefault();
+          pinPress(e.key);
+        } else if (e.key === "Backspace") {
+          e.preventDefault();
+          pinBackspace();
+        }
+      }
+    });
+
+    /* ============================================================
+       MASTER RENDER & BOOTSTRAP
+       ============================================================ */
+    function renderAll() {
+      renderHeader();
+      updateCountdownBanner();
+      renderMenuPage();
+      renderJadwalPage();
+      renderPesananPage();
+      if (isAdminUnlocked && activeTab === "admin") {
+        renderAdminPage();
+      }
+    }
+
+    function initApp() {
+      loadState();
+      renderAll();
+      setInterval(updateCountdownBanner, 1000);
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
