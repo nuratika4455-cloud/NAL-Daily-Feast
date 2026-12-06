@@ -10,39 +10,42 @@
   <link rel="apple-touch-icon" href="favicon.png" />
   <style>
     :root {
-      --bg: #f8f7f4;
+      --bg: #fdf6ec;
       --surface: #ffffff;
-      --surface-soft: #fcfbf8;
-      --ink: #141414;
-      --ink-secondary: #525252;
-      --ink-muted: #78756e;
-      --border: #e8e3d9;
-      --border-strong: #d5ccb8;
-      --gold: #b88a2e;
-      --gold-light: #d4af37;
-      --gold-soft: #fbf5e6;
-      --gold-border: #ead9ad;
-      --green: #15803d;
-      --green-bg: #ecfdf3;
-      --green-border: #bbf7d0;
-      --preorder-bg: #dcfce7;
-      --preorder-text: #166534;
-      --preorder-border: #86efac;
+      --surface-soft: #fff9f0;
+      --peach-soft: #fcecd8;
+      --peach-border: #f3d9bc;
+      --ink: #2f1a10;
+      --ink-secondary: #624637;
+      --ink-muted: #937664;
+      --border: #f1e2cf;
+      --border-strong: #e3ccb0;
+      --gold: #ea7a26;
+      --gold-light: #f6a03b;
+      --gold-soft: #fef1e2;
+      --gold-border: #f6d4af;
+      --orange-grad: linear-gradient(135deg, #f7a641 0%, #ed7f29 52%, #de6419 100%);
+      --green: #387a3b;
+      --green-bg: #e7f3de;
+      --green-border: #c5e2b1;
+      --preorder-bg: #e4f3da;
+      --preorder-text: #2c6830;
+      --preorder-border: #a9d68f;
       --wa: #25d366;
       --wa-dark: #16a34a;
       --amber: #b45309;
-      --amber-bg: #fffbeb;
-      --amber-border: #fde68a;
+      --amber-bg: #fff8e6;
+      --amber-border: #fcd98b;
       --red: #b91c1c;
       --red-bg: #fef2f2;
       --red-border: #fecaca;
-      --shadow-xs: 0 1px 2px rgba(20, 20, 20, 0.04);
-      --shadow-sm: 0 4px 12px rgba(20, 20, 20, 0.06);
-      --shadow-md: 0 10px 28px rgba(20, 20, 20, 0.10);
-      --radius-sm: 10px;
-      --radius-md: 16px;
-      --radius-lg: 22px;
-      --nav-height: 68px;
+      --shadow-xs: 0 2px 6px rgba(110, 58, 18, 0.05);
+      --shadow-sm: 0 6px 18px rgba(110, 58, 18, 0.07);
+      --shadow-md: 0 12px 28px rgba(110, 58, 18, 0.12);
+      --radius-sm: 12px;
+      --radius-md: 18px;
+      --radius-lg: 24px;
+      --nav-height: 70px;
     }
 
     * {
@@ -53,7 +56,7 @@
     html, body {
       margin: 0;
       padding: 0;
-      background: var(--bg);
+      background: #f5ebdd;
       color: var(--ink);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       font-size: 14px;
@@ -91,12 +94,13 @@
     }
 
     .app-shell {
-      max-width: 560px;
+      max-width: 520px;
       margin: 0 auto;
       min-height: 100vh;
       background: var(--bg);
       padding-bottom: calc(var(--nav-height) + 28px);
       position: relative;
+      box-shadow: 0 0 40px rgba(90, 48, 18, 0.08);
     }
 
     /* Sticky Top Countdown Banner */
@@ -104,36 +108,35 @@
       position: sticky;
       top: 0;
       z-index: 40;
-      padding: 10px 16px;
+      padding: 8px 14px;
       text-align: center;
-      font-size: 12.5px;
+      font-size: 11.5px;
       font-weight: 700;
-      letter-spacing: 0.02em;
+      letter-spacing: 0.015em;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 7px;
       transition: background 0.25s ease, color 0.25s ease;
       font-variant-numeric: tabular-nums;
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
     }
 
     .countdown-bar.open {
-      background: var(--ink);
-      color: #fdf8eb;
-      border-bottom: 2px solid var(--gold);
+      background: #3a2013;
+      color: #fff6e9;
+      border-bottom: 2px solid #f08d34;
     }
 
     .countdown-bar.closed {
-      background: #991b1b;
+      background: #a42b23;
       color: #ffffff;
-      border-bottom: 2px solid #fca5a5;
+      border-bottom: 2px solid #f8b4ae;
     }
 
     .countdown-bar.holiday {
-      background: #7f1d1d;
+      background: #8b201b;
       color: #ffffff;
-      border-bottom: 2px solid #f87171;
+      border-bottom: 2px solid #f89d96;
     }
 
     .countdown-pill {
@@ -141,32 +144,32 @@
       align-items: center;
       padding: 2px 8px;
       border-radius: 999px;
-      background: rgba(212, 175, 55, 0.2);
-      color: #f6dc8d;
-      font-size: 11px;
-      font-weight: 700;
+      background: rgba(246, 160, 59, 0.24);
+      color: #ffd399;
+      font-size: 10px;
+      font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.05em;
+      flex-shrink: 0;
     }
 
     .countdown-bar.closed .countdown-pill,
     .countdown-bar.holiday .countdown-pill {
-      background: rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.22);
       color: #ffffff;
     }
 
-    /* Header */
+    /* Header (Ref: gambar_2.png warm cream top bar) */
     .brand-header {
-      background: var(--surface);
-      padding: 14px 18px 15px;
-      border-bottom: 1px solid var(--border);
+      background: var(--bg);
+      padding: 16px 16px 8px;
     }
 
     .brand-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
     }
 
     .brand-mark {
@@ -176,34 +179,244 @@
       min-width: 0;
     }
 
-    .brand-logo-wrap {
-      display: inline-flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 3px;
-      min-width: 0;
-    }
-
     .brand-logo-img {
-      height: 70px;
-      width: auto;
-      max-width: 190px;
-      border-radius: 12px;
-      object-fit: contain;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      object-fit: cover;
       display: block;
+      flex-shrink: 0;
       touch-action: manipulation;
       user-select: none;
       -webkit-user-select: none;
       -webkit-touch-callout: none;
-      border: 1px solid var(--border);
-      box-shadow: var(--shadow-xs);
+      border: 2px solid #eed6b5;
+      background: #fff6e8;
+      box-shadow: 0 3px 10px rgba(130, 68, 22, 0.10);
+    }
+
+    .brand-copy {
+      min-width: 0;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      line-height: 1.12;
     }
 
     .brand-tagline {
-      margin: 0;
+      margin: 3px 0 0;
       font-size: 11.5px;
       color: var(--ink-muted);
-      line-height: 1.3;
+      line-height: 1.25;
+      font-weight: 500;
+    }
+
+    .header-status-box {
+      flex-shrink: 0;
+      padding: 6px 11px;
+      border-radius: 14px;
+      text-align: right;
+      line-height: 1.25;
+      border: 1px solid var(--green-border);
+      background: var(--green-bg);
+    }
+
+    .header-status-box.closed,
+    .header-status-box.holiday {
+      background: #fdecec;
+      border-color: #f6c8c8;
+    }
+
+    .header-status-main {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--green);
+      letter-spacing: 0.02em;
+    }
+
+    .header-status-box.closed .header-status-main,
+    .header-status-box.holiday .header-status-main {
+      color: #b42318;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: currentColor;
+      display: inline-block;
+    }
+
+    .header-status-sub {
+      display: block;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      margin-top: 1px;
+    }
+
+    .info-strip {
+      margin-top: 11px;
+      padding: 8px 12px;
+      border-radius: 12px;
+      background: #f9eedf;
+      border: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 6px 10px;
+      font-size: 11px;
+      color: var(--ink-secondary);
+    }
+
+    /* Hero Banner Card (Ref: gambar_2.png vibrant orange card) */
+    .hero-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 22px;
+      background: var(--orange-grad);
+      color: #ffffff;
+      padding: 18px 18px 16px;
+      margin-bottom: 16px;
+      box-shadow: 0 10px 24px rgba(226, 108, 28, 0.26);
+    }
+
+    .hero-card.is-holiday {
+      background: linear-gradient(135deg, #c2392d 0%, #991b1b 100%);
+      box-shadow: 0 10px 24px rgba(153, 27, 27, 0.24);
+    }
+
+    .hero-doodles {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 175px;
+      height: 100%;
+      pointer-events: none;
+      opacity: 0.22;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-eyebrow {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: rgba(255, 248, 238, 0.92);
+      margin-bottom: 2px;
+    }
+
+    .hero-title {
+      margin: 0 0 8px;
+      font-size: 24px;
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+      max-width: 75%;
+    }
+
+    .hero-bottom {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 6px;
+    }
+
+    .hero-sub {
+      margin: 0;
+      font-size: 12px;
+      line-height: 1.38;
+      color: rgba(255, 247, 236, 0.95);
+      max-width: 195px;
+    }
+
+    .hero-cta-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 9px 15px;
+      border-radius: 999px;
+      background: #ffffff;
+      color: #a84912;
+      font-size: 12px;
+      font-weight: 800;
+      box-shadow: 0 4px 12px rgba(120, 42, 6, 0.18);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .hero-cta-pill:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(120, 42, 6, 0.24);
+    }
+
+    /* Category Icon Strip (Ref: gambar_2.png) */
+    .category-strip {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .cat-tile {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 11px 4px 10px;
+      border-radius: 16px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      color: var(--ink-secondary);
+      font-size: 11px;
+      font-weight: 700;
+      text-align: center;
+      line-height: 1.15;
+      box-shadow: var(--shadow-xs);
+      transition: all 0.16s ease;
+    }
+
+    .cat-tile:hover {
+      border-color: #efad6d;
+      transform: translateY(-1px);
+    }
+
+    .cat-tile.active {
+      background: var(--orange-grad);
+      border-color: #df691e;
+      color: #ffffff;
+      box-shadow: 0 6px 14px rgba(232, 118, 34, 0.28);
+    }
+
+    .cat-icon {
+      width: 24px;
+      height: 24px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .section-link {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--gold);
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
     }
 
     /* Admin Menu Manager Styles */
@@ -520,17 +733,17 @@
     }
 
     .badge-ready {
-      background: #15803d;
+      background: #619b48;
       color: #ffffff;
     }
 
     .badge-soldout {
-      background: #991b1b;
+      background: #b02a22;
       color: #ffffff;
     }
 
     .badge-closed {
-      background: #7f1d1d;
+      background: #9f2922;
       color: #ffffff;
     }
 
@@ -538,17 +751,17 @@
       position: absolute;
       bottom: 8px;
       left: 8px;
-      background: rgba(20, 20, 20, 0.8);
-      color: #f5d982;
-      padding: 2px 7px;
-      border-radius: 6px;
+      background: rgba(47, 26, 16, 0.78);
+      color: #ffe3bc;
+      padding: 2px 8px;
+      border-radius: 999px;
       font-size: 10px;
       font-weight: 700;
       letter-spacing: 0.03em;
     }
 
     .menu-body {
-      padding: 11px 11px 12px;
+      padding: 12px 12px 13px;
       display: flex;
       flex-direction: column;
       flex: 1;
@@ -566,7 +779,7 @@
       margin: 0 0 10px;
       font-size: 11.5px;
       color: var(--ink-muted);
-      line-height: 1.4;
+      line-height: 1.38;
       flex: 1;
     }
 
@@ -578,23 +791,23 @@
       gap: 4px;
       margin-bottom: 10px;
       padding-top: 8px;
-      border-top: 1px solid #f2eee6;
+      border-top: 1px solid #f7ecde;
     }
 
     .menu-price {
-      font-size: 14.5px;
+      font-size: 14px;
       font-weight: 800;
-      color: var(--ink);
+      color: #c85716;
       font-variant-numeric: tabular-nums;
     }
 
     .stock-pill {
       font-size: 10.5px;
       font-weight: 700;
-      padding: 2px 7px;
+      padding: 2px 8px;
       border-radius: 999px;
       background: var(--gold-soft);
-      color: #7c5812;
+      color: #9f4d15;
       border: 1px solid var(--gold-border);
       white-space: nowrap;
     }
@@ -632,7 +845,7 @@
       gap: 6px;
       width: 100%;
       padding: 10px 12px;
-      border-radius: 11px;
+      border-radius: 12px;
       font-size: 12.5px;
       font-weight: 700;
       transition: all 0.16s ease;
@@ -641,19 +854,21 @@
     }
 
     .btn-primary {
-      background: var(--ink);
-      color: #fdf6e2;
-      border: 1px solid var(--ink);
+      background: var(--orange-grad);
+      color: #ffffff;
+      border: 1px solid #dd661c;
+      box-shadow: 0 4px 12px rgba(232, 118, 34, 0.22);
     }
 
     .btn-primary:hover:not(:disabled) {
-      background: #2b2416;
-      border-color: var(--gold);
+      filter: brightness(1.04);
+      transform: translateY(-1px);
     }
 
     .btn-gold {
-      background: linear-gradient(135deg, #c69632 0%, #a97c21 100%);
+      background: linear-gradient(135deg, #f59c36 0%, #e06a1c 100%);
       color: #ffffff;
+      box-shadow: 0 4px 12px rgba(224, 106, 28, 0.22);
     }
 
     .btn-gold:hover:not(:disabled) {
@@ -1305,26 +1520,17 @@
       left: 50%;
       transform: translateX(-50%);
       width: 100%;
-      max-width: 560px;
+      max-width: 520px;
       height: var(--nav-height);
-      background: rgba(255, 255, 255, 0.96);
+      background: rgba(255, 252, 247, 0.96);
       backdrop-filter: blur(12px);
       border-top: 1px solid var(--border);
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       z-index: 45;
-      padding: 6px 6px env(safe-area-inset-bottom, 6px);
-      box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.05);
-    }
-
-    .admin-url-bar {
-      margin-top: 10px;
-      padding-top: 10px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
+      padding: 6px 10px env(safe-area-inset-bottom, 6px);
+      gap: 6px;
+      box-shadow: 0 -6px 20px rgba(110, 58, 18, 0.06);
     }
 
     .nav-btn {
@@ -1336,22 +1542,24 @@
       color: var(--ink-muted);
       font-size: 11px;
       font-weight: 700;
-      border-radius: 12px;
+      border-radius: 14px;
       position: relative;
       transition: color 0.15s ease, background 0.15s ease;
     }
 
     .nav-btn.active {
-      color: var(--ink);
+      color: #d66018;
       background: var(--gold-soft);
     }
 
     .nav-btn.active .nav-icon {
-      color: var(--gold);
+      color: #e46e1e;
     }
 
     .nav-icon {
-      font-size: 19px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       line-height: 1;
     }
 
@@ -1718,8 +1926,6 @@
     <header class="brand-header">
       <div class="brand-top">
         <div class="brand-mark">
-          <div class="brand-logo-wrap">
-            <h1 class="sr-only">NAL Daily Feast</h1>
             <img
               id="brandLogoTrigger"
               class="brand-logo-img"
@@ -1727,29 +1933,34 @@
               alt="NAL Daily Feast - Masakan Rumahan Rasa Juara"
               onclick="handleLogoSecretTap()"
             />
-            <p class="brand-tagline">Tiap Hari Beda, Tiap Hari Enak</p>
-          </div>
+            <div class="brand-copy">
+              <h1 class="brand-title">NAL<br />Daily Feast</h1>
+              <p class="brand-tagline">Menu Rumahan Setiap Hari</p>
+            </div>
         </div>
-        <div class="day-chip" id="headerDayChip">
-          <span id="headerDayName">Hari Ini</span>
-          <small id="headerDateText">-</small>
+        <div class="header-status-box" id="headerStatusBox">
+          <span class="header-status-main" id="headerStatusMain"><span class="status-dot"></span> BUKA</span>
+          <span class="header-status-sub"><span id="headerDayName">Hari Ini</span> • <span id="headerDateText">-</span></span>
         </div>
       </div>
       <div class="info-strip">
         <span class="info-item">📍 Ambil: <strong>Cipomdoh</strong></span>
-        <span class="info-item">🕛 Jam Ambil: <strong>12.00 - 13.00 WIB</strong></span>
-        <span class="info-item">⏰ Pengingat: <strong>11.30 WIB</strong></span>
+        <span class="info-item">🕛 <strong>12.00 - 13.00 WIB</strong></span>
+        <span class="info-item">⏰ Pengingat <strong>11.30</strong></span>
       </div>
     </header>
 
     <!-- PAGE 1: MENU HARI INI -->
     <main id="page-menu" class="page-view active">
+      <div id="heroBannerSlot"></div>
+      <div id="categoryStrip" class="category-strip"></div>
       <div id="holidayBannerSlot"></div>
 
       <div class="section-head">
-        <h2 class="section-title" id="todaySectionTitle">Menu Ready Hari Ini</h2>
-        <span class="section-sub" id="todaySectionSub">2 Menu Pilihan</span>
+        <h2 class="section-title" id="todaySectionTitle">Rekomendasi Hari Ini</h2>
+        <button class="section-link" onclick="switchTab('jadwal')">Lihat jadwal →</button>
       </div>
+      <div id="todaySectionSub" class="sr-only">2 Menu Pilihan</div>
 
       <div id="todayMenuGrid" class="today-grid"></div>
 
@@ -1803,18 +2014,24 @@
       <div id="adminContentRoot"></div>
     </section>
 
-    <!-- Bottom Navigation -->
+    <!-- Bottom Navigation (Hanya 3 Tab untuk Pelanggan) -->
     <nav class="bottom-nav" aria-label="Navigasi Utama">
       <button class="nav-btn active" id="nav-menu" onclick="switchTab('menu')">
-        <span class="nav-icon">🍱</span>
+        <span class="nav-icon">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11h18"/><path d="M5 11a7 7 0 0 1 14 0"/><path d="M12 4V2"/><path d="M4 15h16a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/></svg>
+        </span>
         <span>Menu</span>
       </button>
       <button class="nav-btn" id="nav-jadwal" onclick="switchTab('jadwal')">
-        <span class="nav-icon">📅</span>
+        <span class="nav-icon">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+        </span>
         <span>Jadwal</span>
       </button>
       <button class="nav-btn" id="nav-pesanan" onclick="switchTab('pesanan')">
-        <span class="nav-icon">🧾</span>
+        <span class="nav-icon">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h12l2 4v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6l2-4z"/><path d="M4 6h16M9 11h6M9 15h4"/></svg>
+        </span>
         <span>Pesanan</span>
         <span class="nav-badge" id="navOrderBadge" style="display:none;">0</span>
       </button>
@@ -2199,6 +2416,7 @@
     // Runtime UI state (NOT stored unlocked in localStorage for security)
     let appState = null;
     let activeTab = "menu";
+    let activeCategoryFilter = "semua"; // semua | hemat | ayam | seafood | daging
     let adminSubTab = "rekap"; // rekap | editor | templates
     let adminMenuDayFilter = "all"; // "all" | "today" | "0".."6"
     let isAdminUnlocked = false;
@@ -2705,6 +2923,25 @@
       document.getElementById("headerDayName").textContent = DAY_NAMES[today.getDay()];
       document.getElementById("headerDateText").textContent = formatShortDate(today);
 
+      const status = getCloseOrderStatus();
+      const statusBox = document.getElementById("headerStatusBox");
+      const statusMain = document.getElementById("headerStatusMain");
+      if (statusBox && statusMain) {
+        if (appState.holidayMode) {
+          statusBox.className = "header-status-box holiday";
+          statusMain.innerHTML = `<span class="status-dot"></span> LIBUR`;
+        } else if (status.isClosedByTime) {
+          statusBox.className = "header-status-box closed";
+          statusMain.innerHTML = `<span class="status-dot"></span> CLOSE`;
+        } else if (isAllTodaySoldOut()) {
+          statusBox.className = "header-status-box closed";
+          statusMain.innerHTML = `<span class="status-dot"></span> HABIS`;
+        } else {
+          statusBox.className = "header-status-box";
+          statusMain.innerHTML = `<span class="status-dot"></span> BUKA`;
+        }
+      }
+
       const myOrders = getCustomerVisibleOrders();
       const badge = document.getElementById("navOrderBadge");
       if (myOrders.length > 0) {
@@ -2713,6 +2950,36 @@
       } else {
         badge.style.display = "none";
       }
+    }
+
+    function setCategoryFilter(cat) {
+      if (cat === "preorder") {
+        if (appState.holidayMode) {
+          showToast("Toko sedang libur hari ini.");
+        } else {
+          openPreOrderModal();
+        }
+        return;
+      }
+      activeCategoryFilter = cat;
+      renderMenuPage();
+    }
+
+    function scrollToTodayMenus() {
+      const target = document.getElementById("todaySectionTitle");
+      if (target && target.scrollIntoView) {
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+
+    function matchesCategory(menu, cat) {
+      if (!cat || cat === "semua") return true;
+      const hay = `${menu.name || ""} ${menu.desc || ""}`.toLowerCase();
+      if (cat === "hemat") return (Number(menu.price) || 0) <= 23000;
+      if (cat === "ayam") return /ayam|katsu|geprek|chicken/.test(hay);
+      if (cat === "seafood") return /ikan|kakap|cumi|udang|seafood|tuna|salmon/.test(hay);
+      if (cat === "daging") return /daging|sapi|beef|rendang|slice|iga/.test(hay);
+      return true;
     }
 
     function switchTab(tab) {
@@ -2747,6 +3014,91 @@
       const holiday = appState.holidayMode;
       const preorderOpen = isPreOrderActive();
 
+      // Hero Banner Card (Ref: gambar_2.png)
+      const heroSlot = document.getElementById("heroBannerSlot");
+      if (heroSlot) {
+        let heroEyebrow = "Selamat Datang";
+        let heroTitle = "Hari Ini<br/>Masak Apa?";
+        let heroSub = `Menu ${DAY_NAMES[todayIdx]} sudah siap, pesan sebelum jam ${status.closeLabel} WIB`;
+        let heroBtnText = "Lihat Menu Hari Ini ›";
+        let heroBtnAction = "scrollToTodayMenus()";
+
+        if (holiday) {
+          heroEyebrow = "Pengumuman Toko";
+          heroTitle = "Toko Libur<br/>Hari Ini";
+          heroSub = `Besok buka lagi dengan ${escapeHtml(formatMenuNamesList(tomorrowMenus))}`;
+          heroBtnText = "Lihat Jadwal ›";
+          heroBtnAction = "switchTab('jadwal')";
+        } else if (preorderOpen) {
+          heroEyebrow = status.isClosedByTime ? `Close Order Jam ${status.closeLabel}` : "Menu Hari Ini Habis";
+          heroTitle = "Booking Menu<br/>Untuk Besok?";
+          heroSub = `Besok (${DAY_NAMES[getTomorrowDate().getDay()]}): ${escapeHtml(formatMenuNamesList(tomorrowMenus))}`;
+          heroBtnText = "Book Untuk Besok ›";
+          heroBtnAction = "openPreOrderModal()";
+        }
+
+        heroSlot.innerHTML = `
+          <section class="hero-card ${holiday ? "is-holiday" : ""}">
+            <svg class="hero-doodles" viewBox="0 0 180 150" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <circle cx="135" cy="36" r="24" stroke="#FFF4E0" stroke-width="2.5"/>
+              <path d="M114 36h42M135 12v8" stroke="#FFF4E0" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M52 28c10-6 18 2 14 14-4 11-16 14-24 10 8-5 12-13 10-24z" fill="#FFF4E0"/>
+              <path d="M88 78c18 0 30 12 30 28H58c0-16 12-28 30-28z" stroke="#FFF4E0" stroke-width="2.5"/>
+              <path d="M52 106h72" stroke="#FFF4E0" stroke-width="2.5" stroke-linecap="round"/>
+              <circle cx="150" cy="108" r="14" stroke="#FFF4E0" stroke-width="2.5"/>
+              <path d="M144 108h12M150 102v12" stroke="#FFF4E0" stroke-width="2.2" stroke-linecap="round"/>
+            </svg>
+            <div class="hero-inner">
+              <div class="hero-eyebrow">${heroEyebrow}</div>
+              <h2 class="hero-title">${heroTitle}</h2>
+              <div class="hero-bottom">
+                <p class="hero-sub">${heroSub}</p>
+                <button class="hero-cta-pill" onclick="${heroBtnAction}">${heroBtnText}</button>
+              </div>
+            </div>
+          </section>
+        `;
+      }
+
+      // Category Icon Strip (Ref: gambar_2.png)
+      const catStrip = document.getElementById("categoryStrip");
+      if (catStrip) {
+        const categories = [
+          {
+            id: "semua",
+            label: "Semua",
+            icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.2 5.3L20 10l-5.8 1.7L12 17l-2.2-5.3L4 10l5.8-1.7L12 3z"/><path d="M19 16l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8.8-2z"/></svg>`
+          },
+          {
+            id: "hemat",
+            label: "Hemat",
+            icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="7"/><path d="M9 5h6l-1 2h-4L9 5z"/><path d="M12 10v6M10.5 11.5h2.2a1.2 1.2 0 0 1 0 2.4h-1.4a1.2 1.2 0 0 0 0 2.4h2.2"/></svg>`
+          },
+          {
+            id: "ayam",
+            label: "Ayam",
+            icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15.4 5.6a4.5 4.5 0 0 1 3 7.6l-3.7 3.7a4.5 4.5 0 0 1-6.4-6.4l3.7-3.7a4.5 4.5 0 0 1 3.4-1.2z"/><path d="M8.5 15.5L5 19"/><circle cx="4.5" cy="19.5" r="1.5"/></svg>`
+          },
+          {
+            id: "seafood",
+            label: "Ikan & Cumi",
+            icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 12c2.5-4 6.5-5 11.5-3-1.5 1.5-1.5 4.5 0 6-5 2-9 1-11.5-3z"/><path d="M6.5 12L3 9v6l3.5-3z"/><circle cx="14" cy="11.5" r="0.8" fill="currentColor"/></svg>`
+          },
+          {
+            id: "daging",
+            label: "Daging",
+            icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13c0-4 3.5-7 8-7 3.5 0 6 2 6 5.5 0 4-3.5 6.5-8 6.5-3.5 0-6-1.8-6-5z"/><circle cx="10.5" cy="11.5" r="2"/></svg>`
+          }
+        ];
+
+        catStrip.innerHTML = categories.map(c => `
+          <button type="button" class="cat-tile ${activeCategoryFilter === c.id ? "active" : ""}" onclick="setCategoryFilter('${c.id}')">
+            <span class="cat-icon">${c.icon}</span>
+            <span>${c.label}</span>
+          </button>
+        `).join("");
+      }
+
       // Holiday Banner
       const holidaySlot = document.getElementById("holidayBannerSlot");
       if (holiday) {
@@ -2769,6 +3121,8 @@
         ? "Pre-Order Besok Dibuka"
         : `${todayMenus.length} Menu Ready Hari Ini`;
 
+      const filteredTodayMenus = todayMenus.filter(m => matchesCategory(m, activeCategoryFilter));
+
       const grid = document.getElementById("todayMenuGrid");
       if (todayMenus.length === 0) {
         grid.innerHTML = `
@@ -2778,9 +3132,17 @@
             <p style="margin:0; font-size:12.5px;">Belum ada menu aktif untuk hari ${DAY_NAMES[todayIdx]}. Cek jadwal hari lain di bawah ya!</p>
           </div>
         `;
+      } else if (filteredTodayMenus.length === 0) {
+        grid.innerHTML = `
+          <div class="empty-state" style="grid-column: 1 / -1; padding:22px 14px;">
+            <strong>Tidak ada menu kategori ini hari ini</strong>
+            <p style="margin:4px 0 12px; font-size:12px;">Lihat menu hari ini lainnya atau cek jadwal minggu ini.</p>
+            <button class="btn btn-sm btn-primary" onclick="setCategoryFilter('semua')">Tampilkan Semua Menu Hari Ini</button>
+          </div>
+        `;
       } else {
-        grid.innerHTML = todayMenus.map((menu, idx) => {
-          const slotNum = idx + 1;
+        grid.innerHTML = filteredTodayMenus.map((menu, idx) => {
+          const slotNum = todayMenus.indexOf(menu) + 1;
           const isSoldOut = menu.stock <= 0;
           const isLow = menu.stock > 0 && menu.stock <= 5;
 
