@@ -1154,10 +1154,20 @@
       backdrop-filter: blur(12px);
       border-top: 1px solid var(--border);
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(3, 1fr);
       z-index: 45;
       padding: 6px 6px env(safe-area-inset-bottom, 6px);
       box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.05);
+    }
+
+    .admin-url-bar {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
     }
 
     .nav-btn {
@@ -1567,6 +1577,7 @@
         <span class="info-item">🕛 Jam Ambil: <strong>12.00 - 13.00 WIB</strong></span>
         <span class="info-item">⏰ Pengingat: <strong>11.30 WIB</strong></span>
       </div>
+      <div id="adminUrlEntrySlot"></div>
     </header>
 
     <!-- PAGE 1: MENU HARI INI -->
@@ -1644,10 +1655,6 @@
         <span class="nav-icon">🧾</span>
         <span>Pesanan</span>
         <span class="nav-badge" id="navOrderBadge" style="display:none;">0</span>
-      </button>
-      <button class="nav-btn" id="nav-admin" onclick="handleAdminNavClick()">
-        <span class="nav-icon" id="navAdminIcon">🔒</span>
-        <span>Admin</span>
       </button>
     </nav>
   </div>
@@ -2379,6 +2386,15 @@
     /* ============================================================
        RENDERING: HEADER & NAVIGATION
        ============================================================ */
+    function hasAdminQueryParam() {
+      try {
+        const params = new URLSearchParams(window.location.search || "");
+        return params.has("admin");
+      } catch (e) {
+        return String(window.location.search || "").includes("admin");
+      }
+    }
+
     function renderHeader() {
       const today = getTodayDate();
       document.getElementById("headerDayName").textContent = DAY_NAMES[today.getDay()];
@@ -2394,15 +2410,41 @@
         badge.style.display = "none";
       }
 
-      document.getElementById("navAdminIcon").textContent = isAdminUnlocked ? "🔓" : "🔒";
+      // Hanya tampilkan pintasan Admin jika URL dibuka dengan ?admin
+      const adminSlot = document.getElementById("adminUrlEntrySlot");
+      if (adminSlot) {
+        if (hasAdminQueryParam() && activeTab !== "admin") {
+          adminSlot.innerHTML = `
+            <div class="admin-url-bar">
+              <span style="font-size:11.5px; color:var(--ink-muted); font-weight:600;">
+                ${isAdminUnlocked ? "🔓 Mode Admin aktif" : "🔐 Akses Admin (?admin)"}
+              </span>
+              <button class="btn btn-sm btn-primary" onclick="handleAdminNavClick()">
+                ${isAdminUnlocked ? "Buka Rekap Admin" : "Masukkan PIN Admin"}
+              </button>
+            </div>
+          `;
+        } else {
+          adminSlot.innerHTML = "";
+        }
+      }
     }
 
     function switchTab(tab) {
+      if (tab === "admin" && !isAdminUnlocked) {
+        if (hasAdminQueryParam()) {
+          openPinModal();
+        }
+        return;
+      }
       activeTab = tab;
       ["menu", "jadwal", "pesanan", "admin"].forEach(t => {
-        document.getElementById(`page-${t}`).classList.toggle("active", t === tab);
-        document.getElementById(`nav-${t}`).classList.toggle("active", t === tab);
+        const pageEl = document.getElementById(`page-${t}`);
+        if (pageEl) pageEl.classList.toggle("active", t === tab);
+        const navEl = document.getElementById(`nav-${t}`);
+        if (navEl) navEl.classList.toggle("active", t === tab);
       });
+      renderHeader();
       if (tab === "menu") renderMenuPage();
       if (tab === "jadwal") renderJadwalPage();
       if (tab === "pesanan") renderPesananPage();
@@ -2411,6 +2453,7 @@
     }
 
     function handleAdminNavClick() {
+      if (!hasAdminQueryParam() && !isAdminUnlocked) return;
       if (isAdminUnlocked) {
         switchTab("admin");
       } else {
@@ -2487,12 +2530,9 @@
 
         if (holiday) {
           actionBtnHtml = `<button class="btn btn-soldout" disabled>TOKO LIBUR HARI INI</button>`;
-        } else if (status.isClosedByTime) {
-          statusNoticeHtml = `<div class="closed-note">CLOSE ORDER, BESOK LAGI YA</div>`;
-          actionBtnHtml = `<button class="btn btn-preorder" onclick="openPreOrderModal()">✨ BOOK UNTUK BESOK</button>`;
-        } else if (bothSoldOut) {
-          statusNoticeHtml = `<div class="closed-note">HARI INI SOLD OUT</div>`;
-          actionBtnHtml = `<button class="btn btn-preorder" onclick="openPreOrderModal()">✨ BOOK UNTUK BESOK</button>`;
+        } else if (status.isClosedByTime || bothSoldOut) {
+          // Tidak menampilkan label merah "CLOSE ORDER, BESOK LAGI YA" dan tombol "BOOK UNTUK BESOK" di kartu hari ini
+          // Bagian Pre-Order Besok di bawah kartu tetap tampil
         } else if (isSoldOut) {
           actionBtnHtml = `<button class="btn btn-soldout" disabled>SOLD OUT</button>`;
         } else {
@@ -3777,6 +3817,9 @@
       loadState();
       renderAll();
       setInterval(updateCountdownBanner, 1000);
+      if (hasAdminQueryParam()) {
+        openPinModal();
+      }
     }
 
     initApp();
