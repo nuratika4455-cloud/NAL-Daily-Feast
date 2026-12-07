@@ -333,26 +333,34 @@
       box-shadow: 0 6px 16px rgba(120, 42, 6, 0.24);
     }
 
-    /* 6-Column Category Icon Strip (Exact match to gambar.png) */
+    /* 7-Tile Category Icon Strip (Semua, Paket Hemat, Ayam, Ikan, Daging, Sayur, Cemilan) */
     .category-strip {
-      display: grid;
-      grid-template-columns: repeat(6, minmax(0, 1fr));
-      gap: 7px;
+      display: flex;
+      gap: 6px;
       margin-bottom: 20px;
+      overflow-x: auto;
+      padding: 2px 1px 4px;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .category-strip::-webkit-scrollbar {
+      display: none;
     }
 
     .cat-tile {
+      flex: 1 0 56px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 6px;
-      padding: 11px 3px 10px;
+      gap: 5px;
+      padding: 10px 3px 9px;
       border-radius: 16px;
       background: #fdf4e7;
       border: 1px solid #f2e2cb;
       color: #4f3425;
-      font-size: 10.5px;
+      font-size: 10px;
       font-weight: 700;
       text-align: center;
       line-height: 1.15;
@@ -382,6 +390,50 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
+    }
+
+    /* Admin Category Multi-Select Picker */
+    .cat-pick-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 7px;
+      margin-top: 4px;
+    }
+
+    .cat-pick-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 8px 6px;
+      border-radius: 11px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--surface-soft);
+      color: var(--ink-secondary);
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .cat-pick-btn.selected {
+      background: var(--gold-soft);
+      border-color: var(--gold);
+      color: #b8510e;
+      box-shadow: 0 2px 8px rgba(234, 122, 38, 0.18);
+    }
+
+    .admin-cat-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 700;
+      background: #fef3e4;
+      color: #a64b0c;
+      border: 1px solid #f4d3aa;
     }
 
     .section-link {
@@ -2209,6 +2261,12 @@
       </div>
 
       <div class="form-group">
+        <label class="form-label">Kategori Menu (boleh pilih lebih dari 1)</label>
+        <div id="mfCategoryPicker" class="cat-pick-grid"></div>
+        <div class="helper-text">Menu akan tampil tepat di tombol kategori yang dipilih (mis. <strong>Ikan</strong>, <strong>Daging</strong>, <strong>Paket Hemat</strong>, dll).</div>
+      </div>
+
+      <div class="form-group">
         <label class="form-label">Status Menu</label>
         <div class="status-toggle-group">
           <button type="button" id="mfStatusActiveBtn" class="status-opt-btn selected-active" onclick="setMenuFormStatus(true)">✅ Aktif (Tampil)</button>
@@ -2274,6 +2332,36 @@
       "Nasi Goreng Kampung": "https://images.unsplash.com/photo-1603133872878-684f208fb84b?auto=format&fit=crop&w=800&q=80"
     };
 
+    const MENU_CATEGORIES = [
+      { id: "hemat", label: "Paket Hemat", icon: "💰" },
+      { id: "ayam", label: "Ayam", icon: "🍗" },
+      { id: "ikan", label: "Ikan", icon: "🐟" },
+      { id: "daging", label: "Daging", icon: "🥩" },
+      { id: "sayur", label: "Sayur", icon: "🥬" },
+      { id: "cemilan", label: "Cemilan", icon: "🥟" }
+    ];
+
+    const VALID_CATEGORY_IDS = new Set(MENU_CATEGORIES.map(c => c.id));
+
+    function inferMenuCategories(menu) {
+      const cats = [];
+      const hay = `${menu.name || ""} ${menu.desc || ""}`.toLowerCase();
+      if ((Number(menu.price) || 0) > 0 && (Number(menu.price) || 0) <= 23000) cats.push("hemat");
+      if (/ayam|katsu|geprek|chicken/.test(hay)) cats.push("ayam");
+      if (/ikan|kakap|cumi|udang|seafood|tuna|salmon|lele|gurame/.test(hay)) cats.push("ikan");
+      if (/daging|sapi|beef|rendang|empal|iga|slice|teriyaki|steak|bakso/.test(hay)) cats.push("daging");
+      if (/sayur|capcay|lalapan|kol|paprika|tumis sayur|brokoli|bayam|kangkung|sop/.test(hay)) cats.push("sayur");
+      if (/cemilan|kerupuk|snack|risol|gorengan|pisang|dimsum|tahu crispy|tempe mendoan/.test(hay)) cats.push("cemilan");
+      return cats;
+    }
+
+    function normalizeMenuCategories(rawCats, fallbackMenu) {
+      if (Array.isArray(rawCats)) {
+        return [...new Set(rawCats.filter(c => VALID_CATEGORY_IDS.has(c)))];
+      }
+      return fallbackMenu ? inferMenuCategories(fallbackMenu) : [];
+    }
+
     // Index matches new Date().getDay(): 0 = Minggu, 1 = Senin, ..., 6 = Sabtu
     const WEEKLY_DEFAULT_MENUS = {
       1: [
@@ -2283,6 +2371,7 @@
           price: 22000,
           desc: "Ayam goreng crispy + sambal geprek + lalapan",
           initialStock: 20,
+          categories: ["ayam", "hemat"],
           image: DISH_IMAGES["Nasi Ayam Geprek"]
         },
         {
@@ -2291,6 +2380,7 @@
           price: 22000,
           desc: "Ayam tumis bawang putih wangi gurih",
           initialStock: 20,
+          categories: ["ayam", "hemat"],
           image: DISH_IMAGES["Nasi Ayam Bawang Putih"]
         }
       ],
@@ -2301,6 +2391,7 @@
           price: 22000,
           desc: "Ayam tumis bawang putih wangi gurih",
           initialStock: 20,
+          categories: ["ayam", "hemat"],
           image: DISH_IMAGES["Nasi Ayam Bawang Putih"]
         },
         {
@@ -2309,6 +2400,7 @@
           price: 24000,
           desc: "Chicken katsu crispy + saus katsu + kol segar",
           initialStock: 20,
+          categories: ["ayam"],
           image: DISH_IMAGES["Nasi Ayam Katsu"]
         }
       ],
@@ -2319,6 +2411,7 @@
           price: 28000,
           desc: "Kakap panggang bumbu rempah + sambal matah",
           initialStock: 15,
+          categories: ["ikan"],
           image: DISH_IMAGES["Nasi Kakap Panggang"]
         },
         {
@@ -2327,6 +2420,7 @@
           price: 25000,
           desc: "Cumi tumis pedas manis + bawang bombay",
           initialStock: 15,
+          categories: ["ikan"],
           image: DISH_IMAGES["Nasi Cumi Tumis"]
         }
       ],
@@ -2337,6 +2431,7 @@
           price: 25000,
           desc: "Cumi tumis pedas manis",
           initialStock: 15,
+          categories: ["ikan"],
           image: DISH_IMAGES["Nasi Cumi Tumis"]
         },
         {
@@ -2345,6 +2440,7 @@
           price: 27000,
           desc: "Daging slice tumis paprika saus lada hitam",
           initialStock: 15,
+          categories: ["daging"],
           image: DISH_IMAGES["Nasi Daging Slice Tumis"]
         }
       ],
@@ -2355,6 +2451,7 @@
           price: 24000,
           desc: "Chicken katsu crispy + saus katsu",
           initialStock: 20,
+          categories: ["ayam"],
           image: DISH_IMAGES["Nasi Ayam Katsu"]
         },
         {
@@ -2363,6 +2460,7 @@
           price: 22000,
           desc: "Ayam goreng crispy + sambal geprek",
           initialStock: 20,
+          categories: ["ayam", "hemat"],
           image: DISH_IMAGES["Nasi Ayam Geprek"]
         }
       ],
@@ -2373,6 +2471,7 @@
           price: 20000,
           desc: "Nasi goreng kampung + telur + kerupuk",
           initialStock: 25,
+          categories: ["hemat"],
           image: DISH_IMAGES["Nasi Goreng Kampung"]
         },
         {
@@ -2381,6 +2480,7 @@
           price: 22000,
           desc: "Ayam goreng crispy + sambal geprek",
           initialStock: 20,
+          categories: ["ayam", "hemat"],
           image: DISH_IMAGES["Nasi Ayam Geprek"]
         }
       ],
@@ -2391,6 +2491,7 @@
           price: 27000,
           desc: "Daging slice tumis paprika saus lada hitam",
           initialStock: 15,
+          categories: ["daging"],
           image: DISH_IMAGES["Nasi Daging Slice Tumis"]
         },
         {
@@ -2399,6 +2500,7 @@
           price: 28000,
           desc: "Kakap panggang bumbu rempah + sambal matah",
           initialStock: 15,
+          categories: ["ikan"],
           image: DISH_IMAGES["Nasi Kakap Panggang"]
         }
       ]
@@ -2409,7 +2511,7 @@
     // Runtime UI state (NOT stored unlocked in localStorage for security)
     let appState = null;
     let activeTab = "menu";
-    let activeCategoryFilter = "semua"; // semua | hemat | ayam | seafood | daging
+    let activeCategoryFilter = "semua"; // semua | hemat | ayam | ikan | daging | sayur | cemilan
     let adminSubTab = "rekap"; // rekap | editor | templates
     let adminMenuDayFilter = "all"; // "all" | "today" | "0".."6"
     let isAdminUnlocked = false;
@@ -2426,6 +2528,7 @@
     let selectedSoldOutMenuId = "";
     let menuFormImageData = "";
     let menuFormActiveFlag = true;
+    let menuFormCategories = [];
     let toastTimer = null;
 
     /* ============================================================
@@ -2531,6 +2634,7 @@
             stock: item.initialStock,
             day: dayIdx,
             active: true,
+            categories: normalizeMenuCategories(item.categories, item),
             image: item.image
           });
         });
@@ -2597,6 +2701,7 @@
               m.initialStock = Number(old.initialStock ?? old.stock ?? m.initialStock);
               m.stock = Number(old.stock ?? m.stock);
               m.image = old.image || m.image;
+              m.categories = normalizeMenuCategories(old.categories, m);
               tIdx++;
             }
           });
@@ -2605,17 +2710,21 @@
       }
 
       // Normalize menu objects
-      parsed.menus = parsed.menus.map((m, idx) => ({
-        id: m.id || `menu-${Date.now()}-${idx}`,
-        name: String(m.name || "Menu"),
-        desc: String(m.desc || ""),
-        price: Math.max(0, Number(m.price) || 0),
-        initialStock: Math.max(0, Number(m.initialStock ?? m.stock ?? 0)),
-        stock: Math.max(0, Number(m.stock ?? 0)),
-        day: Number.isInteger(Number(m.day)) ? Number(m.day) : today.getDay(),
-        active: m.active !== false,
-        image: m.image || ""
-      }));
+      parsed.menus = parsed.menus.map((m, idx) => {
+        const normalized = {
+          id: m.id || `menu-${Date.now()}-${idx}`,
+          name: String(m.name || "Menu"),
+          desc: String(m.desc || ""),
+          price: Math.max(0, Number(m.price) || 0),
+          initialStock: Math.max(0, Number(m.initialStock ?? m.stock ?? 0)),
+          stock: Math.max(0, Number(m.stock ?? 0)),
+          day: Number.isInteger(Number(m.day)) ? Number(m.day) : today.getDay(),
+          active: m.active !== false,
+          image: m.image || ""
+        };
+        normalized.categories = normalizeMenuCategories(m.categories, normalized);
+        return normalized;
+      });
 
       // Automatic daily rollover: keep custom menus & draft status intact, reset today's order log
       if (parsed.activeDate !== todayKey) {
@@ -2979,13 +3088,13 @@
 
     function matchesCategory(menu, cat) {
       if (!cat || cat === "semua") return true;
-      const hay = `${menu.name || ""} ${menu.desc || ""}`.toLowerCase();
-      if (cat === "hemat") return (Number(menu.price) || 0) <= 23000;
-      if (cat === "ayam") return /ayam|katsu|geprek|chicken/.test(hay);
-      if (cat === "ikan") return /ikan|kakap|cumi|udang|seafood|tuna|salmon/.test(hay);
-      if (cat === "sayur") return /sayur|capcay|lalapan|kol|paprika|tumis|matah/.test(hay);
-      if (cat === "cemilan") return /cemilan|kerupuk|goreng|telur|snack|crispy/.test(hay);
-      return true;
+      const cats = normalizeMenuCategories(menu.categories, menu);
+      return cats.includes(cat);
+    }
+
+    function getCategoryLabel(catId) {
+      const found = MENU_CATEGORIES.find(c => c.id === catId);
+      return found ? found.label : "Kategori ini";
     }
 
     function switchTab(tab) {
@@ -3111,6 +3220,12 @@
             icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M7.2 12c2.4-3.8 6.4-4.8 11.4-2.8-1.4 1.4-1.4 4.2 0 5.6-5 2-9 1-11.4-2.8z" fill="#DDA06B" stroke="#5A3318" stroke-width="1.5" stroke-linejoin="round"/><path d="M7.2 12L3.5 9v6l3.7-3z" fill="#C98349" stroke="#5A3318" stroke-width="1.4" stroke-linejoin="round"/><circle cx="14.2" cy="11.4" r="1" fill="#5A3318"/></svg>`
           },
           {
+            id: "daging",
+            label: "Daging",
+            extraClass: "",
+            icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M5.2 13.4c-.9-2.8.8-6.1 4.2-7.4 3.4-1.3 7.5-.2 9.1 2.5 1.5 2.5.4 5.9-2.4 7.7-2.6 1.7-5.8 2.2-8.2 1.2-1.4-.6-2.2-2.2-2.7-4z" fill="#D5674A" stroke="#5A3318" stroke-width="1.5" stroke-linejoin="round"/><path d="M7.8 12.6c-.4-1.6.7-3.4 2.7-4.2 2-.8 4.4-.2 5.3 1.4.8 1.5.1 3.4-1.6 4.4-1.6 1-3.5 1.2-4.9.6-.8-.3-1.2-1.1-1.5-2.2z" fill="#F6D4B8" stroke="#5A3318" stroke-width="1.1"/><circle cx="11.2" cy="11.6" r="1.5" fill="#FFF8EE" stroke="#5A3318" stroke-width="1.1"/></svg>`
+          },
+          {
             id: "sayur",
             label: "Sayur",
             extraClass: "",
@@ -3166,11 +3281,23 @@
           </div>
         `;
       } else if (filteredTodayMenus.length === 0) {
+        const catLabel = getCategoryLabel(activeCategoryFilter);
+        const availDays = [...new Set(
+          appState.menus
+            .filter(m => m.active && matchesCategory(m, activeCategoryFilter))
+            .map(m => DAY_NAMES[Number(m.day)])
+        )];
+        const dayHint = availDays.length > 0
+          ? `Menu <strong>${escapeHtml(catLabel)}</strong> tersedia di hari <strong>${escapeHtml(availDays.join(", "))}</strong>.`
+          : `Belum ada menu di kategori <strong>${escapeHtml(catLabel)}</strong> hari ini.`;
         grid.innerHTML = `
           <div class="empty-state" style="grid-column: 1 / -1; padding:22px 14px;">
-            <strong>Tidak ada menu kategori ini hari ini</strong>
-            <p style="margin:4px 0 12px; font-size:12px;">Lihat menu hari ini lainnya atau cek jadwal minggu ini.</p>
-            <button class="btn btn-sm btn-primary" onclick="setCategoryFilter('semua')">Tampilkan Semua Menu</button>
+            <strong>Tidak ada menu ${escapeHtml(catLabel)} hari ini</strong>
+            <p style="margin:4px 0 12px; font-size:12px;">${dayHint}</p>
+            <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
+              <button class="btn btn-sm btn-primary" onclick="setCategoryFilter('semua')">Tampilkan Semua Menu</button>
+              <button class="btn btn-sm btn-outline" onclick="switchTab('jadwal')">Lihat Jadwal</button>
+            </div>
           </div>
         `;
       } else {
@@ -4109,6 +4236,10 @@
         : sortedMenus.map(m => {
             const safeImg = escapeHtml(m.image || getDishFallbackSvg(m.name));
             const isToday = Number(m.day) === todayIdx;
+            const catBadgesHtml = normalizeMenuCategories(m.categories, m).map(cid => {
+              const info = MENU_CATEGORIES.find(c => c.id === cid);
+              return info ? `<span class="admin-cat-badge">${info.icon} ${escapeHtml(info.label)}</span>` : "";
+            }).join("");
             return `
               <div class="admin-menu-card ${m.active ? "" : "is-inactive"}">
                 <div class="admin-menu-top">
@@ -4120,6 +4251,7 @@
                         ${m.active ? "● Aktif" : "○ Nonaktif"}
                       </span>
                       <span class="day-pill-small">${DAY_NAMES[Number(m.day)]}${isToday ? " • Hari Ini" : ""}</span>
+                      ${catBadgesHtml}
                     </div>
                     <strong style="display:block; font-size:13.5px; color:var(--ink); line-height:1.25;">${escapeHtml(m.name)}</strong>
                     <div style="font-size:11.5px; color:var(--ink-muted); margin-top:2px;">${escapeHtml(m.desc || "-")}</div>
@@ -4326,6 +4458,30 @@
       showToast(`Jam Close Order disimpan: ${formatCloseTimeLabel(appState.closeOrderTime)} WIB`);
     }
 
+    function renderMenuFormCategoryPicker() {
+      const wrap = document.getElementById("mfCategoryPicker");
+      if (!wrap) return;
+      wrap.innerHTML = MENU_CATEGORIES.map(c => {
+        const isSelected = menuFormCategories.includes(c.id);
+        return `
+          <button type="button" class="cat-pick-btn ${isSelected ? "selected" : ""}" onclick="toggleMenuFormCategory('${c.id}')">
+            <span>${c.icon}</span>
+            <span>${escapeHtml(c.label)}</span>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function toggleMenuFormCategory(catId) {
+      if (!VALID_CATEGORY_IDS.has(catId)) return;
+      if (menuFormCategories.includes(catId)) {
+        menuFormCategories = menuFormCategories.filter(id => id !== catId);
+      } else {
+        menuFormCategories = [...menuFormCategories, catId];
+      }
+      renderMenuFormCategoryPicker();
+    }
+
     function openMenuFormModal(menuId) {
       const existing = menuId ? findMenuById(menuId) : null;
       const defaultDay = (adminMenuDayFilter !== "all" && adminMenuDayFilter !== "today")
@@ -4346,6 +4502,9 @@
       menuFormImageData = existing ? (existing.image || "") : "";
       const previewEl = document.getElementById("mfImgPreview");
       previewEl.src = menuFormImageData || getDishFallbackSvg(existing ? existing.name : "Menu Baru");
+
+      menuFormCategories = existing ? [...normalizeMenuCategories(existing.categories, existing)] : [];
+      renderMenuFormCategoryPicker();
 
       setMenuFormStatus(existing ? existing.active : true);
       openModal("menuFormModal");
@@ -4402,6 +4561,7 @@
       }
 
       const finalImage = urlVal || menuFormImageData || DISH_IMAGES[name] || "";
+      const finalCategories = normalizeMenuCategories(menuFormCategories);
 
       if (id) {
         const target = findMenuById(id);
@@ -4413,6 +4573,7 @@
           target.initialStock = Math.max(stock, target.initialStock || stock);
           target.day = isNaN(day) ? 1 : day;
           target.active = menuFormActiveFlag;
+          target.categories = finalCategories;
           target.image = finalImage;
         }
         showToast(`Menu "${name}" berhasil diperbarui!`);
@@ -4426,6 +4587,7 @@
           stock,
           day: isNaN(day) ? 1 : day,
           active: menuFormActiveFlag,
+          categories: finalCategories,
           image: finalImage
         });
         showToast(`Menu "${name}" berhasil ditambahkan!`);
